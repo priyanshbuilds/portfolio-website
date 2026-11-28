@@ -12,7 +12,11 @@
 </script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Priyansh Jain — Applied AI Practitioner</title>
+<title>Priyansh Jain — Applied AI & Automation Engineer</title>
+<meta name="description" content="Priyansh Jain builds production AI systems: a transport CRM, an AI front desk for calls and email, content and research engines, and lead-data pipelines for an Australian logistics company.">
+<meta property="og:title" content="Priyansh Jain — Applied AI & Automation Engineer">
+<meta property="og:description" content="Production AI systems for real operations: CRM, AI receptionist, content engines, lead pipelines.">
+<meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
@@ -356,6 +360,67 @@ section{padding:96px 80px}
   color:var(--neon-mid);border:1px solid rgba(0,255,136,0.14);
 }
 
+/* ── PRODUCTION WORK (CASE STUDIES) ── */
+#work{background:var(--bg)}
+.case-grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:20px;
+  max-width:1180px;
+}
+.case{position:relative;padding-top:54px}
+.case-wide{grid-column:span 2}
+.case-wide .pc-title{font-size:21px}
+.case-wide .pc-desc{font-size:13.5px;max-width:760px}
+.case-status{
+  position:absolute;top:22px;right:24px;
+  display:flex;align-items:center;gap:7px;
+  font-family:var(--fm);font-size:10px;color:var(--white);
+  letter-spacing:0.05em;text-transform:uppercase;
+}
+.sdot{width:8px;height:8px;border-radius:50%;display:inline-block}
+.s-live{background:#28c940;box-shadow:0 0 6px #28c940}
+.s-pilot{background:#ffbd2e;box-shadow:0 0 6px rgba(255,189,46,0.6)}
+.s-done{background:var(--neon-mid)}
+.s-retired{background:var(--gray)}
+.case-metrics{
+  display:flex;gap:28px;flex-wrap:wrap;
+  padding:12px 0 4px;border-top:1px solid var(--border-faint);
+}
+.case-metrics div{display:flex;flex-direction:column}
+.case-metrics b{
+  font-family:var(--fd);font-size:22px;font-weight:700;
+  color:var(--neon);text-shadow:var(--neon-text);line-height:1.1;
+}
+.case-metrics span{
+  font-family:var(--fm);font-size:9.5px;color:var(--gray);
+  letter-spacing:0.08em;text-transform:uppercase;margin-top:3px;
+}
+.case-more{
+  font-family:var(--fm);font-size:11px;color:var(--neon-mid);
+  letter-spacing:0.05em;transition:color var(--t);
+}
+.case:hover .case-more{color:var(--neon)}
+.card-live{
+  display:inline-block;margin-top:14px;font-family:var(--fm);font-size:11px;
+  color:var(--neon);letter-spacing:0.05em;text-decoration:none;
+  border:1px solid var(--neon-mid);border-radius:4px;padding:5px 10px;
+  position:relative;z-index:2;transition:background var(--t);
+  align-self:flex-start;width:fit-content;
+}
+.card-live:hover{background:rgba(0,255,136,0.08)}
+.card-live + .card-dl{margin-top:8px}
+.modal-link{
+  display:inline-block;margin-top:22px;
+}
+.modal-link[hidden]{display:none}
+#modal-dl{margin-left:10px}
+.modal-pubs{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px;align-items:center}
+.modal-pubs[hidden]{display:none}
+.modal-pubs-label{font-family:var(--fm);font-size:10px;color:var(--gray);letter-spacing:0.1em;text-transform:uppercase;width:100%}
+.modal-pubs a{font-family:var(--fm);font-size:11px;color:var(--neon-mid);text-decoration:none;border:1px solid rgba(0,255,136,0.25);border-radius:4px;padding:4px 9px}
+.modal-pubs a:hover{color:var(--neon);border-color:var(--neon-mid)}
+
 /* ── EXPERIENCE ── */
 #experience{background:var(--bg2)}
 .prior-cta-row{
@@ -562,6 +627,8 @@ footer{
   .nav-links::-webkit-scrollbar{display:none;}
   .nav-links li{flex-shrink:0;}
   .ce-grid{grid-template-columns:1fr;gap:40px}
+  .case-grid{grid-template-columns:1fr}
+  .case-wide{grid-column:auto}
   footer{padding:22px 32px;flex-direction:column;gap:12px;text-align:center}
 }
 @media(max-width:600px){
@@ -570,6 +637,8 @@ footer{
   .hero-stats{gap:24px}
   .contact-methods{flex-direction:column;align-items:center}
   .cert-grid{grid-template-columns:1fr}
+  .case-grid,.proj-grid,.stack-grid{grid-template-columns:1fr}
+  .case-metrics{gap:20px}
 }
 
 /* ── PROJECT MODAL ── */
@@ -633,9 +702,10 @@ footer{
 <nav>
   <a href="#hero" class="nav-logo">PJ_</a>
   <ul class="nav-links">
+    <li><a href="#work">Work</a></li>
     <li><a href="#stack">Stack</a></li>
     <li><a href="#demos">Live Demos</a></li>
-    <li><a href="#projects">Projects</a></li>
+    <li><a href="#projects">Builds</a></li>
     <li><a href="#experience">Experience</a></li>
     <li><a href="#certifications">Credentials</a></li>
     <li><a href="#contact">Contact</a></li>
@@ -649,8 +719,8 @@ footer{
   <div class="hero-wrap">
     <div class="hero-badge">Available for AI Roles · Global Remote</div>
     <h1 class="hero-name">Priyansh<br><em>Jain</em></h1>
-    <p class="hero-role">Applied AI Practitioner</p>
-    <p class="hero-sub-role">Building automation &amp; agentic AI systems &nbsp;·&nbsp; 7+ yrs prior in Ops &amp; Education</p>
+    <p class="hero-role">Applied AI &amp; Automation Engineer</p>
+    <p class="hero-sub-role">Shipping production AI systems for an Australian logistics company &nbsp;·&nbsp; 7+ yrs prior in Ops &amp; Education</p>
     <div class="hero-term">
       <div class="term-bar">
         <div class="dot dr"></div>
@@ -679,14 +749,14 @@ footer{
         </svg>
         Live Demos
       </a>
-      <a href="#projects" class="btn-sec">View Projects →</a>
+      <a href="#work" class="btn-sec">Production Work →</a>
       <a href="assets/Priyansh_CV_Remote.pdf" download class="btn-sec">📄 Download CV</a>
     </div>
     <div class="hero-stats">
+      <div><span class="stat-num">10+</span><span class="stat-lbl">Systems Shipped at MMS</span></div>
+      <div><span class="stat-num">17.8k</span><span class="stat-lbl">Leads Processed</span></div>
       <div><span class="stat-num">4</span><span class="stat-lbl">Live Demos</span></div>
-      <div><span class="stat-num">20+</span><span class="stat-lbl">Tools & Workflows</span></div>
-      <div><span class="stat-num">7+</span><span class="stat-lbl">Yrs Cross-Domain Exp</span></div>
-      <div><span class="stat-num">∞</span><span class="stat-lbl">Build Ready</span></div>
+      <div><span class="stat-num">7+</span><span class="stat-lbl">Yrs Ops &amp; Education</span></div>
     </div>
   </div>
 </section>
@@ -696,94 +766,290 @@ footer{
   <div class="skills-inner">
     <span class="skills-label">Core Skills —</span>
     <span class="skill-pill">AI Workflow Automation</span>
-    <span class="skill-pill">Agentic AI</span>
+    <span class="skill-pill">Voice &amp; Email AI Agents</span>
+    <span class="skill-pill">Full-Stack Web Apps</span>
+    <span class="skill-pill">Supabase Backends</span>
     <span class="skill-pill">Prompt Engineering</span>
-    <span class="skill-pill">SaaS Development</span>
-    <span class="skill-pill">Backend Integration</span>
-    <span class="skill-pill">Algorithmic Trading</span>
-    <span class="skill-pill">Data Analytics</span>
-    <span class="skill-pill">Content Engineering</span>
+    <span class="skill-pill">Data &amp; Lead Pipelines</span>
+    <span class="skill-pill">Human-in-the-Loop Systems</span>
+    <span class="skill-pill">Ops Analytics</span>
   </div>
 </div>
+
+<!-- ── PRODUCTION WORK (MMS) ── -->
+<div class="divider"></div>
+<section id="work">
+  <p class="eyebrow">// Production Work · MMS, Australia</p>
+  <h2 class="sec-title">Systems Running a Real Business</h2>
+  <p class="sec-sub">Since August 2026 I've been building the AI and automation layer for MMS, an Australian 3PL, linehaul and last-mile logistics company. Every status below is the real one.</p>
+  <div class="case-grid">
+
+    <div class="pc case case-wide reveal" data-project="m1">
+      <div class="case-status"><span class="sdot s-live"></span> Live · in development</div>
+      <span class="pc-num">01 · Full-Stack App</span>
+      <h3 class="pc-title">Driver Recruitment &amp; Transport CRM</h3>
+      <p class="pc-desc">A production web app that runs driver recruitment and transport partners from first application to job dispatch. It has public and private candidate forms, HR, Ops and partner-manager dashboards, bulk import, job planning with eligibility checks, and offers to a partner pool where the first to accept wins.</p>
+      <div class="case-metrics">
+        <div><b>118</b><span>workflow actions mapped</span></div>
+        <div><b>55/55</b><span>tests passing</span></div>
+        <div><b>500</b><span>rows per bulk import</span></div>
+      </div>
+      <div class="ptags">
+        <span class="ptag">React</span>
+        <span class="ptag">Supabase</span>
+        <span class="ptag">PostgreSQL</span>
+        <span class="ptag">Cloudflare Workers</span>
+        <span class="ptag">Role-Based Access</span>
+      </div>
+      <span class="case-more">Read case study →</span>
+    </div>
+
+    <div class="pc case case-wide reveal" data-project="m2">
+      <div class="case-status"><span class="sdot s-pilot"></span> Pilot</div>
+      <span class="pc-num">02 · AI Agents</span>
+      <h3 class="pc-title">ADAM: AI Front Desk for Calls &amp; Email</h3>
+      <p class="pc-desc">One AI persona across several channels. It covers a voice receptionist with a call dashboard and outbound scheduler, LLM email replies for seven approved scenarios with escalation to a human, an inbox that labels client email automatically, and a 50-point scorecard for reviewing call quality.</p>
+      <div class="case-metrics">
+        <div><b>7</b><span>email scenarios automated</span></div>
+        <div><b>50-pt</b><span>call QA scorecard</span></div>
+        <div><b>3</b><span>channels, one persona</span></div>
+      </div>
+      <div class="ptags">
+        <span class="ptag">Retell / ElevenLabs</span>
+        <span class="ptag">GPT Event Triggers</span>
+        <span class="ptag">Gmail</span>
+        <span class="ptag">Supabase</span>
+        <span class="ptag">Vercel</span>
+      </div>
+      <span class="case-more">Read case study →</span>
+    </div>
+
+    <div class="pc case reveal" data-project="m3">
+      <div class="case-status"><span class="sdot s-live"></span> Live</div>
+      <span class="pc-num">03 · Content Automation</span>
+      <h3 class="pc-title">LinkedIn Content Engine</h3>
+      <p class="pc-desc">A pipeline that finds topics, drafts posts with a set of angle-specific prompts, sends each draft to Telegram for one-tap approval or revision, and publishes to LinkedIn. It was later cloned for the company director's personal brand.</p>
+      <div class="ptags">
+        <span class="ptag">Groq</span>
+        <span class="ptag">Gemini</span>
+        <span class="ptag">Notion</span>
+        <span class="ptag">Zapier</span>
+        <span class="ptag">Telegram Bot</span>
+      </div>
+      <span class="case-more">Read case study →</span>
+    </div>
+
+    <div class="pc case reveal" data-project="m4">
+      <div class="case-status"><span class="sdot s-live"></span> Live</div>
+      <span class="pc-num">04 · Research Engine</span>
+      <h3 class="pc-title">Open Logistics Research Engine</h3>
+      <p class="pc-desc">A scheduled Python service that scans Australian logistics news and channels, sends updates to Telegram and Notion, and hands the findings to an automated drafter for the company page.</p>
+      <div class="ptags">
+        <span class="ptag">Python</span>
+        <span class="ptag">Tavily API</span>
+        <span class="ptag">Google API</span>
+        <span class="ptag">Render</span>
+        <span class="ptag">Notion</span>
+      </div>
+      <span class="case-more">Read case study →</span>
+    </div>
+
+    <div class="pc case reveal" data-project="m5">
+      <div class="case-status"><span class="sdot s-done"></span> Delivered</div>
+      <span class="pc-num">05 · Data Pipeline</span>
+      <h3 class="pc-title">Lead Scraping &amp; Verification Pipeline</h3>
+      <p class="pc-desc">A Python scraper running up to 12 engines in parallel with deduplication, followed by category checks against each lead's website, domain and LinkedIn. The output was state-by-state outreach lists.</p>
+      <div class="case-metrics">
+        <div><b>17,788</b><span>raw</span></div>
+        <div><b>7,178</b><span>unique</span></div>
+        <div><b>4,877</b><span>category-checked</span></div>
+      </div>
+      <div class="ptags">
+        <span class="ptag">Python</span>
+        <span class="ptag">Parallel Scraping</span>
+        <span class="ptag">Deduplication</span>
+        <span class="ptag">Excel</span>
+      </div>
+      <span class="case-more">Read case study →</span>
+    </div>
+
+    <div class="pc case reveal" data-project="m6">
+      <div class="case-status"><span class="sdot s-retired"></span> Retired · lessons applied</div>
+      <span class="pc-num">06 · Outreach Automation</span>
+      <h3 class="pc-title">AI-Personalised B2B Email Campaigns</h3>
+      <p class="pc-desc">Zapier campaigns where Gemini writes a personalised email to each contact, sent in throttled loops that mark each row as sent. The largest was a Brevo send across Victoria. A bounce-rate suspension became the reason to add email verification.</p>
+      <div class="case-metrics">
+        <div><b>863</b><span>contacts, VIC send</span></div>
+        <div><b>182</b><span>opens</span></div>
+        <div><b>33</b><span>unique clickers</span></div>
+      </div>
+      <div class="ptags">
+        <span class="ptag">Zapier</span>
+        <span class="ptag">Gemini</span>
+        <span class="ptag">Gmail</span>
+        <span class="ptag">Brevo</span>
+      </div>
+      <span class="case-more">Read case study →</span>
+    </div>
+
+    <div class="pc case reveal" data-project="m7">
+      <div class="case-status"><span class="sdot s-pilot"></span> Paused</div>
+      <span class="pc-num">07 · Social Automation</span>
+      <h3 class="pc-title">LinkedIn Comment Engine</h3>
+      <p class="pc-desc">Watches 1,400 target profiles for new posts, collects each post's link into a Sheet, and has Gemini draft a natural comment. A person reviews every comment and posts it by hand.</p>
+      <div class="ptags">
+        <span class="ptag">Apify</span>
+        <span class="ptag">Gemini</span>
+        <span class="ptag">Google Sheets</span>
+        <span class="ptag">Zapier</span>
+      </div>
+      <span class="case-more">Read case study →</span>
+    </div>
+
+    <div class="pc case reveal" data-project="m8">
+      <div class="case-status"><span class="sdot s-live"></span> In use</div>
+      <span class="pc-num">08 · Pricing &amp; Ops Data</span>
+      <h3 class="pc-title">Delivery Quote Calculator &amp; Ops Reporting</h3>
+      <p class="pc-desc">A quote calculator built into a client's order workbook that maps postcodes and suburbs to zones, with each state's fuel-levy rules. Also weekly and monthly dispatch reporting and cost-model analysis for proposals.</p>
+      <div class="case-metrics">
+        <div><b>3,971</b><span>suburbs mapped</span></div>
+        <div><b>15/15</b><span>calc checks</span></div>
+        <div><b>48.5%</b><span>modelled saving</span></div>
+      </div>
+      <div class="ptags">
+        <span class="ptag">Google Sheets</span>
+        <span class="ptag">Excel</span>
+        <span class="ptag">Data Validation</span>
+        <span class="ptag">Pricing Models</span>
+      </div>
+      <span class="case-more">Read case study →</span>
+    </div>
+
+    <div class="pc case case-wide reveal" data-project="m9">
+      <div class="case-status"><span class="sdot s-live"></span> Live page</div>
+      <span class="pc-num">09 · Geo Data Tool</span>
+      <h3 class="pc-title">NSW Delivery Zone Explorer</h3>
+      <p class="pc-desc">An interactive map that loads the shared coverage workbook and draws each delivery zone over official ABS suburb boundaries. Each area is coloured by rate class (concentrated, mixed, rural), and you can search by suburb, postcode or cluster. Built-in data checks flag any area the workbook doesn't cover.</p>
+      <div class="ptags">
+        <span class="ptag">JavaScript</span>
+        <span class="ptag">Interactive Maps</span>
+        <span class="ptag">ABS Boundaries</span>
+        <span class="ptag">Excel Ingestion</span>
+        <span class="ptag">GitHub Pages</span>
+      </div>
+      <span class="case-more">Details &amp; live page →</span>
+    </div>
+
+    <div class="pc case reveal" data-project="m10">
+      <div class="case-status"><span class="sdot s-live"></span> Live page</div>
+      <span class="pc-num">10 · Sales Tool</span>
+      <h3 class="pc-title">OneQuote: Warehousing &amp; Delivery Quotes</h3>
+      <p class="pc-desc">A quote builder for clients and sales staff. Choose service sectors, enter quantities once, and see the estimate update live with GST. The finished quote can be copied or saved as a PDF.</p>
+      <div class="ptags">
+        <span class="ptag">JavaScript</span>
+        <span class="ptag">Pricing Logic</span>
+        <span class="ptag">Print / PDF</span>
+        <span class="ptag">GitHub Pages</span>
+      </div>
+      <span class="case-more">Details &amp; live page →</span>
+    </div>
+
+    <div class="pc case reveal" data-project="m11">
+      <div class="case-status"><span class="sdot s-live"></span> Live page</div>
+      <span class="pc-num">11 · Training Tool</span>
+      <h3 class="pc-title">Australian Suburb Pronunciation Library</h3>
+      <p class="pc-desc">Helps offshore office staff say Australian suburbs and names correctly on client calls. Search by suburb or postcode, play at normal or slow speed, and practise in a quiz mode. Each guide shows whether it has been checked against a source.</p>
+      <div class="ptags">
+        <span class="ptag">JavaScript</span>
+        <span class="ptag">Web Speech API</span>
+        <span class="ptag">Search</span>
+        <span class="ptag">GitHub Pages</span>
+      </div>
+      <span class="case-more">Details &amp; live page →</span>
+    </div>
+
+  </div>
+</section>
 
 <!-- ── AI STACK ── -->
 <div class="divider"></div>
 <section id="stack">
   <p class="eyebrow">// AI Capabilities</p>
   <h2 class="sec-title">Full-Stack AI Toolkit</h2>
-  <p class="sec-sub">From autonomous agents to production backends — a working toolkit built through real builds, not just certifications.</p>
+  <p class="sec-sub">The tools behind the systems above. Each one was learned on a real build, not only through a certificate.</p>
   <div class="stack-grid">
 
     <div class="sc reveal">
       <span class="sc-icon">🤖</span>
-      <p class="sc-cat">Agentic AI</p>
-      <h3 class="sc-title">AI Agents & Chatbots</h3>
-      <p class="sc-desc">Designed and deployed autonomous AI agents and goal-driven chatbots for task automation, workflow orchestration, and customer interaction pipelines.</p>
+      <p class="sc-cat">AI Agents</p>
+      <h3 class="sc-title">Voice, Email &amp; Inbox Agents</h3>
+      <p class="sc-desc">Customer-facing agents with clear scope rules: which scenarios they handle, when they hand off to a human, and how they get scored. I've built them for phone, email and Gmail triage.</p>
       <div class="tags">
+        <span class="tag">Retell</span>
+        <span class="tag">ElevenLabs</span>
+        <span class="tag">GPT Event Triggers</span>
+        <span class="tag">Apps Script</span>
+        <span class="tag">Escalation Design</span>
         <span class="tag">n8n Agents</span>
-        <span class="tag">Ollama</span>
-        <span class="tag">OpenClaw</span>
-        <span class="tag">Neuron Workflows</span>
-        <span class="tag">LLM Orchestration</span>
-        <span class="tag">Multi-Agent Systems</span>
       </div>
     </div>
 
     <div class="sc reveal">
       <span class="sc-icon">⚡</span>
       <p class="sc-cat">Workflow Automation</p>
-      <h3 class="sc-title">End-to-End Automation Pipelines</h3>
-      <p class="sc-desc">Engineered privacy-first pipelines on self-hosted Docker infrastructure. Built production tools: Question Paper Generator, Document Summarizer, Trading Strategy Planner.</p>
+      <h3 class="sc-title">Human-in-the-Loop Pipelines</h3>
+      <p class="sc-desc">Multi-step automations where AI does the drafting and a person approves with one tap, plus scheduled loops, throttled sending and row-level status tracking. Every pipeline is documented as an SOP.</p>
       <div class="tags">
+        <span class="tag">Zapier</span>
+        <span class="tag">Telegram Bots</span>
+        <span class="tag">Notion API</span>
+        <span class="tag">Apify</span>
         <span class="tag">n8n (Docker)</span>
-        <span class="tag">Google Flow</span>
-        <span class="tag">WSL2 / Ubuntu</span>
-        <span class="tag">Webhook Integration</span>
-        <span class="tag">Trigger Chains</span>
+        <span class="tag">Webhooks</span>
       </div>
     </div>
 
     <div class="sc reveal">
       <span class="sc-icon">🌐</span>
-      <p class="sc-cat">Web & SaaS Development</p>
-      <h3 class="sc-title">AI-Native SaaS Building</h3>
-      <p class="sc-desc">Shipped web applications and SaaS prototypes using modern AI-native dev tools — from design through deployment without traditional boilerplate constraints.</p>
+      <p class="sc-cat">Web Development</p>
+      <h3 class="sc-title">Full-Stack Web Apps</h3>
+      <p class="sc-desc">Production apps with role-based dashboards, multi-step forms, bulk CSV/XLSX import, private file handling that works under the browser's security policy, and a test suite that runs before every deploy.</p>
       <div class="tags">
-        <span class="tag">Lovable</span>
-        <span class="tag">Codex</span>
-        <span class="tag">Emergent</span>
-        <span class="tag">Antigravity</span>
-        <span class="tag">HTML / CSS / JS</span>
-        <span class="tag">Vibe Coding</span>
+        <span class="tag">React</span>
+        <span class="tag">Next.js</span>
+        <span class="tag">Cloudflare Workers</span>
+        <span class="tag">Vercel</span>
+        <span class="tag">Render</span>
+        <span class="tag">Codex / Antigravity</span>
       </div>
     </div>
 
     <div class="sc reveal">
       <span class="sc-icon">🗄️</span>
-      <p class="sc-cat">Backend & Databases</p>
-      <h3 class="sc-title">Backend Integrations</h3>
-      <p class="sc-desc">Connected AI-powered web apps to cloud database backends — schema design, auth flows, row-level security, real-time subscriptions, and REST API endpoints.</p>
+      <p class="sc-cat">Backend &amp; Databases</p>
+      <h3 class="sc-title">Supabase Backends</h3>
+      <p class="sc-desc">Schema design and migrations, row-level security for each role, private storage, stage history, audit-friendly trash with scheduled purges, and privacy and record-retention rules.</p>
       <div class="tags">
         <span class="tag">Supabase</span>
         <span class="tag">PostgreSQL</span>
         <span class="tag">Auth / RLS</span>
-        <span class="tag">Real-time Sync</span>
+        <span class="tag">Migrations</span>
         <span class="tag">REST APIs</span>
       </div>
     </div>
 
     <div class="sc reveal">
       <span class="sc-icon">🔌</span>
-      <p class="sc-cat">APIs & MCPs</p>
-      <h3 class="sc-title">API & MCP Integrations</h3>
-      <p class="sc-desc">Integrated third-party AI APIs and built MCP-compatible tool connections across major cloud and AI platforms for production agentic pipelines.</p>
+      <p class="sc-cat">APIs &amp; Integrations</p>
+      <h3 class="sc-title">API &amp; MCP Integrations</h3>
+      <p class="sc-desc">Connected research, email, calendar and AI APIs into working pipelines, from Tavily web research to Gmail labelling and Google Calendar scheduling.</p>
       <div class="tags">
-        <span class="tag">Google Cloud</span>
-        <span class="tag">Google Analytics</span>
-        <span class="tag">Grok API</span>
+        <span class="tag">Tavily</span>
+        <span class="tag">Google APIs</span>
+        <span class="tag">Gmail</span>
+        <span class="tag">Brevo</span>
         <span class="tag">MCP Protocol</span>
         <span class="tag">OpenAI API</span>
-        <span class="tag">Gemini API</span>
       </div>
     </div>
 
@@ -791,14 +1057,56 @@ footer{
       <span class="sc-icon">🧠</span>
       <p class="sc-cat">LLM Ecosystem</p>
       <h3 class="sc-title">Multi-LLM Tool Engineering</h3>
-      <p class="sc-desc">Built production workflows across major LLM platforms — custom prompt engineering, tool configurations, and fine-tuned agent behavior per model's strengths.</p>
+      <p class="sc-desc">I pick the model for the job: Groq for fast topic research, Gemini for drafting and personalisation, Claude for project instructions and app logic, GPT for email events. Prompts are tuned against brand voice guides.</p>
       <div class="tags">
-        <span class="tag">GPT-4 / o-series</span>
-        <span class="tag">Gemini</span>
         <span class="tag">Claude</span>
-        <span class="tag">Grok</span>
+        <span class="tag">Gemini</span>
+        <span class="tag">GPT</span>
+        <span class="tag">Groq</span>
         <span class="tag">Ollama (Local)</span>
         <span class="tag">Prompt Engineering</span>
+      </div>
+    </div>
+
+    <div class="sc reveal">
+      <span class="sc-icon">🕷️</span>
+      <p class="sc-cat">Data Engineering</p>
+      <h3 class="sc-title">Scraping &amp; Lead Pipelines</h3>
+      <p class="sc-desc">Scrapers that run in parallel, deduplication, checks that each lead is in the right business category, and email-verification steps. Raw web data becomes clean, segmented lists ready for outreach.</p>
+      <div class="tags">
+        <span class="tag">Python</span>
+        <span class="tag">Parallel Scraping</span>
+        <span class="tag">Apify</span>
+        <span class="tag">NeverBounce</span>
+        <span class="tag">JSON / CSV</span>
+      </div>
+    </div>
+
+    <div class="sc reveal">
+      <span class="sc-icon">📈</span>
+      <p class="sc-cat">Data Analytics</p>
+      <h3 class="sc-title">Ops Analytics &amp; Pricing Models</h3>
+      <p class="sc-desc">Dispatch reporting (week-on-week and month-on-month), postcode-to-zone mapping by distance bands, CBM-based rate cards, and cost-comparison models used in client proposals.</p>
+      <div class="tags">
+        <span class="tag">Excel / Sheets</span>
+        <span class="tag">Python (Pandas)</span>
+        <span class="tag">Tableau</span>
+        <span class="tag">KPI Dashboards</span>
+        <span class="tag">Pricing Models</span>
+      </div>
+    </div>
+
+    <div class="sc reveal">
+      <span class="sc-icon">🎬</span>
+      <p class="sc-cat">Content &amp; Gen AI</p>
+      <h3 class="sc-title">AI-Driven Creative Production</h3>
+      <p class="sc-desc">Sales decks, rate cards and training material made with AI image generation, plus cinematic video-ad pre-production: scripts, character sheets and shot lists.</p>
+      <div class="tags">
+        <span class="tag">AI Image Gen</span>
+        <span class="tag">Higgsfield / Kling</span>
+        <span class="tag">HeyGen</span>
+        <span class="tag">PPTX Builds</span>
+        <span class="tag">YouTube SEO</span>
       </div>
     </div>
 
@@ -806,58 +1114,12 @@ footer{
       <span class="sc-icon">📊</span>
       <p class="sc-cat">Algorithmic Trading</p>
       <h3 class="sc-title">Algo Trading Systems</h3>
-      <p class="sc-desc">Developed, backtested, and deployed custom algorithmic trading strategies for XAU/USD and BTC/USD. Authored a 15-module course on Trading Psychology and Risk Management.</p>
+      <p class="sc-desc">Developed and backtested custom algorithmic strategies for XAU/USD and BTC/USD. Authored a free 347-page, 7-module textbook covering ICT, fundamentals, risk management and trading psychology.</p>
       <div class="tags">
         <span class="tag">Pine Script v6</span>
         <span class="tag">MetaTrader 5</span>
         <span class="tag">TradingView</span>
-        <span class="tag">XAU/USD</span>
-        <span class="tag">BTC/USD</span>
         <span class="tag">Backtesting</span>
-      </div>
-    </div>
-
-    <div class="sc reveal">
-      <span class="sc-icon">🕷️</span>
-      <p class="sc-cat">Data Scraping</p>
-      <h3 class="sc-title">E-Commerce Data Extraction</h3>
-      <p class="sc-desc">Built scrapers targeting Indian e-commerce platforms to extract trending product listings. Converted raw data into structured JSON and styled HTML product galleries for market analysis.</p>
-      <div class="tags">
-        <span class="tag">Meesho</span>
-        <span class="tag">Web Scraping</span>
-        <span class="tag">Data Pipelines</span>
-        <span class="tag">HTML Galleries</span>
-        <span class="tag">Python</span>
-        <span class="tag">JSON / CSV</span>
-      </div>
-    </div>
-
-    <div class="sc reveal">
-      <span class="sc-icon">🎬</span>
-      <p class="sc-cat">Content & Video Gen AI</p>
-      <h3 class="sc-title">AI-Driven Content Production</h3>
-      <p class="sc-desc">Scaled technical content production using AI video generation tools. Managed full-cycle YouTube brand development with advanced video SEO and content engineering strategies.</p>
-      <div class="tags">
-        <span class="tag">AI Video Gen</span>
-        <span class="tag">Gen AI Tools</span>
-        <span class="tag">YouTube SEO</span>
-        <span class="tag">Script Automation</span>
-        <span class="tag">Content Engineering</span>
-      </div>
-    </div>
-
-    <div class="sc reveal">
-      <span class="sc-icon">📈</span>
-      <p class="sc-cat">Data Analytics</p>
-      <h3 class="sc-title">Analytics, Reporting & Dashboards</h3>
-      <p class="sc-desc">Applied Deloitte and IIT Bombay analytics frameworks to real operational and trading contexts — KPI dashboards, signal accuracy analysis, and decision-support reporting.</p>
-      <div class="tags">
-        <span class="tag">Tableau</span>
-        <span class="tag">Python (Pandas)</span>
-        <span class="tag">Excel / Sheets</span>
-        <span class="tag">KPI Dashboards</span>
-        <span class="tag">Deloitte Framework</span>
-        <span class="tag">Kaggle</span>
       </div>
     </div>
 
@@ -948,9 +1210,9 @@ footer{
 <!-- ── PROJECTS ── -->
 <div class="divider"></div>
 <section id="projects">
-  <p class="eyebrow">// Built & Shipped</p>
-  <h2 class="sec-title">Projects & Tools</h2>
-  <p class="sec-sub">Real systems built across automation, trading, web, and data — not demo projects.</p>
+  <p class="eyebrow">// Earlier Builds</p>
+  <h2 class="sec-title">Personal Projects &amp; Experiments</h2>
+  <p class="sec-sub">What I built on my own, across self-hosted automation, agents, computer vision, trading and web. This is where the foundations came from.</p>
   <div class="proj-grid">
 
     <div class="pc reveal" data-project="1">
@@ -991,12 +1253,14 @@ footer{
 
     <div class="pc reveal" data-project="4">
       <span class="pc-num">04 · Open Source</span>
-      <h3 class="pc-title">Forex Trading Textbook (GitHub)</h3>
-      <p class="pc-desc">Authored and published an open-source 15-module trading resource covering Forex fundamentals, Trading Psychology, Risk Management, and custom algorithmic strategy design. Publicly accessible on GitHub.</p>
+      <h3 class="pc-title">Forex Market Analysis: Free 347-Page Textbook</h3>
+      <p class="pc-desc">Wrote and published a complete 7-module study program: Forex foundations, price action, chart patterns, ICT concepts, fundamental analysis, trade planning, and risk management &amp; psychology. Each module ends with a 20-question quiz and checklist. Free under CC BY 4.0 with a Zenodo DOI, and published on Amazon, Google Play Books and OER Commons.</p>
       <div class="ptags">
-        <span class="ptag">GitHub</span>
-        <span class="ptag">Open Source</span>
-        <span class="ptag">Forex / Crypto</span>
+        <span class="ptag">DOI · Zenodo</span>
+        <span class="ptag">Amazon · Google Play</span>
+        <span class="ptag">347-page PDF</span>
+        <span class="ptag">CC BY 4.0</span>
+        <span class="ptag">ICT / Fundamentals</span>
         <span class="ptag">Risk Management</span>
       </div>
     </div>
@@ -1039,16 +1303,41 @@ footer{
       </div>
     </div>
 
-    <div class="pc reveal" data-project="8">
-      <span class="pc-num">08 · Data Science</span>
-      <h3 class="pc-title">Data Science Portfolio (Kaggle)</h3>
-      <p class="pc-desc">Actively building a structured data science portfolio using Kaggle datasets, progressing through beginner to intermediate projects covering EDA, data visualisation, and predictive modelling foundations.</p>
+
+    <div class="pc reveal" data-project="9">
+      <span class="pc-num">08 · Autonomous Agent</span>
+      <h3 class="pc-title">YT-Bot-For-Short: Self-Running YouTube Channel</h3>
+      <p class="pc-desc">A self-hosted pipeline that picks a topic, checks it against competitor data, builds an animated explainer Short, publishes it three times a day, then reads its own analytics each week and rewrites its own playbook. Runs on the Claude Code CLI with no human in the loop.</p>
       <div class="ptags">
-        <span class="ptag">Kaggle</span>
+        <span class="ptag">Claude Code (headless)</span>
+        <span class="ptag">YouTube Data API</span>
+        <span class="ptag">Local GPU</span>
+        <span class="ptag">Task Scheduler</span>
+      </div>
+    </div>
+
+    <div class="pc reveal" data-project="10">
+      <span class="pc-num">09 · Open Source · Computer Vision</span>
+      <h3 class="pc-title">FaceForge AI</h3>
+      <p class="pc-desc">An open-source desktop app that swaps a face onto live webcam or video from a single reference photo. A six-stage pipeline (RetinaFace detection, ArcFace embeddings, InSwapper on the GPU, GFPGAN/GPEN restoration) runs on ONNX Runtime across AMD, NVIDIA, Apple Silicon and CPU, at 45–60 FPS on an AMD Radeon.</p>
+      <div class="ptags">
         <span class="ptag">Python</span>
-        <span class="ptag">EDA</span>
-        <span class="ptag">Data Viz</span>
-        <span class="ptag">ML Basics</span>
+        <span class="ptag">ONNX Runtime</span>
+        <span class="ptag">InsightFace</span>
+        <span class="ptag">DirectML / CUDA</span>
+        <span class="ptag">PySide6</span>
+      </div>
+    </div>
+
+    <div class="pc reveal" data-project="11">
+      <span class="pc-num">10 · Developer Resource</span>
+      <h3 class="pc-title">Free APIs: LLM Free-Tier Directory</h3>
+      <p class="pc-desc">A curated directory of LLM APIs with permanent free tiers for text inference. Most work with the OpenAI SDK, and each entry links straight to the provider's API-key page, with personal top picks.</p>
+      <div class="ptags">
+        <span class="ptag">Curation</span>
+        <span class="ptag">LLM APIs</span>
+        <span class="ptag">OpenAI SDK</span>
+        <span class="ptag">GitHub Pages</span>
       </div>
     </div>
 
@@ -1060,19 +1349,34 @@ footer{
 <section id="experience">
   <p class="eyebrow">// Current Focus</p>
   <h2 class="sec-title">Experience</h2>
-  <p class="sec-sub">Currently building in Applied AI &amp; Automation — following 7+ years across operations and education.</p>
+  <p class="sec-sub">Building production AI and automation for an Australian logistics company, after 7+ years across operations and education.</p>
   <div class="timeline">
 
     <div class="ti reveal">
       <div class="ti-dot"></div>
-      <p class="ti-meta">2025 – 2026 &nbsp;·&nbsp; Remote</p>
+      <p class="ti-meta">Aug 2026 – Present &nbsp;·&nbsp; Remote (Australia)</p>
+      <h3 class="ti-role">AI Automation &amp; Systems</h3>
+      <p class="ti-co">MMS · 3PL, Linehaul &amp; Last-Mile Logistics</p>
+      <ul class="ti-bul">
+        <li>Built and deployed a Driver Recruitment &amp; Transport CRM (React, Supabase, Cloudflare) with role-based dashboards, two-stage candidate forms, job dispatch to a partner pool and 55/55 tests passing</li>
+        <li>Designed ADAM, an AI front desk: a voice receptionist and dashboard, LLM email replies for seven scenarios with human escalation, auto-labelling for client email, and a 50-point call QA scorecard</li>
+        <li>Shipped LinkedIn content engines for the company and its director (Groq → Notion → Gemini → Telegram approval → LinkedIn), plus a Python and Tavily research engine on Render</li>
+        <li>Turned 17,788 scraped leads into 4,877 category-checked contacts with a parallel Python pipeline, then ran AI-personalised email campaigns through Zapier and Brevo</li>
+        <li>Built a delivery quote calculator covering 3,971 suburbs, dispatch reporting, rate cards and cost models for client proposals</li>
+        <li>Wrote SOPs and workflow diagrams for every automation, and produced AI-assisted training material for new office staff covering logistics, Australian culture and workplace standards</li>
+      </ul>
+    </div>
+
+    <div class="ti reveal">
+      <div class="ti-dot"></div>
+      <p class="ti-meta">2025 – Jul 2026 &nbsp;·&nbsp; Remote</p>
       <h3 class="ti-role">AI Operations & Automation Lead</h3>
       <p class="ti-co">Independent · Self-Directed Upskilling</p>
       <ul class="ti-bul">
         <li>Engineered privacy-first AI pipelines on self-hosted n8n Docker with Ollama and OpenClaw on WSL2/Ubuntu</li>
         <li>Deployed 4 production agentic tools on Neuron Workflows: Question Paper Generator, Document Summarizer, Trading Strategy Planner, Code Generator</li>
         <li>Developed and backtested XAU/USD & BTC/USD algo strategies in Pine Script v6 and MetaTrader 5</li>
-        <li>Authored an open-source 15-module trading course covering Psychology, Risk Management, and algo design</li>
+        <li>Authored a free 347-page, 7-module trading textbook (CC BY 4.0) covering ICT, fundamentals, risk management and psychology</li>
         <li>Built e-commerce scrapers, SaaS prototypes (Lovable, Codex, Emergent, Antigravity), and Supabase-backed web apps</li>
         <li>Integrated APIs across Google Cloud, Grok, Gemini, and Claude MCP for agentic pipeline tooling</li>
       </ul>
@@ -1217,7 +1521,7 @@ footer{
   <div class="contact-inner">
     <span class="contact-avail">Open to AI Roles · Worldwide Remote</span>
     <h2 class="contact-title">Let's Build<br><em>Something.</em></h2>
-    <p class="contact-sub">I bring operational discipline to AI chaos. If you're building in automation, agentic systems, or AI-adjacent products - I'd like to talk.</p>
+    <p class="contact-sub">I bring operational discipline to AI chaos, and I've shipped it inside a real business. If you're building in automation, agentic systems, or AI-adjacent products, I'd like to talk.</p>
     <div class="contact-methods">
       <a href="mailto:jpriyansh1212@gmail.com" class="cmethod">
         <span class="cicon">✉️</span>
@@ -1245,7 +1549,7 @@ footer{
 
 <!-- ── FOOTER ── -->
 <footer>
-  <span class="foot-copy">© 2026 Priyansh Jain · Applied AI Practitioner</span>
+  <span class="foot-copy">© 2026 Priyansh Jain · Applied AI &amp; Automation Engineer</span>
   <div class="foot-links">
     <a href="https://github.com/priyanshbuilds" target="_blank" rel="noopener noreferrer">Github</a>
     <a href="https://www.linkedin.com/in/priyansh-jain-9b7a341a6/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
@@ -1264,6 +1568,9 @@ footer{
     <p class="modal-desc" id="modal-desc"></p>
     <span class="modal-tags-title">Tech Stack</span>
     <div class="modal-tags" id="modal-tags"></div>
+    <div class="modal-pubs" id="modal-pubs" hidden></div>
+    <a class="btn-sec modal-link" id="modal-link" href="#" target="_blank" rel="noopener noreferrer" hidden>Open Live Page ↗</a>
+    <a class="btn-sec modal-link" id="modal-dl" href="#" download hidden>Download PDF ↓</a>
   </div>
 </div>
 
@@ -1323,16 +1630,15 @@ resize(); makeNodes(); frame();
 
 /* ── TYPEWRITER ── */
 const phrases=[
-  'automating_workflows --engine n8n + AI agents',
-  'building_saas --stack Lovable · Codex · Emergent',
-  'deploying_agents --local Ollama + Docker backend',
-  'scraping_ecommerce --source Meesho → galleries',
-  'trading_algo --pair XAUUSD · Pine Script v6',
-  'integrating_apis --Google Cloud · Grok · MCP',
-  'analysing_data --tools Kaggle · Deloitte · Tableau',
-  'backend_setup --db Supabase + PostgreSQL',
-  'generating_content --mode AI Video + Gen AI tools',
-  'building_tools --gpt GPT · Gemini · Claude · Grok',
+  'shipping_crm --stack React · Supabase · Cloudflare',
+  'answering_calls --agent ADAM · voice + email',
+  'drafting_posts --flow Groq → Notion → Gemini → Telegram',
+  'researching_market --engine Python · Tavily · Render',
+  'cleaning_leads --in 17,788 --out 4,877 verified',
+  'quoting_delivery --suburbs 3,971 --states VIC·QLD·SA',
+  'triaging_inbox --labels auto · human-review on edge cases',
+  'automating_workflows --engine Zapier · n8n · Apps Script',
+  'building_tools --llm GPT · Gemini · Claude · Groq',
 ];
 let pi=0,ci=0,del=false;
 const el=document.getElementById('tw');
@@ -1385,6 +1691,69 @@ window.addEventListener('scroll',()=>{
 
 /* ── PROJECT DETAIL DATA (deep-dive descriptions + expanded tech stack) ── */
 const projectDetails = {
+  m1: {
+    detail: "MMS needed one system for recruiting drivers and managing transport partners, a job previously spread across forms, spreadsheets and inboxes. I built it as a React app on a Supabase (PostgreSQL) backend, deployed on Cloudflare. Candidates apply through a public Form 1. Duplicates are handled, and a private Form 2 adds detail and evidence uploads to the same record. Staff work through screening, interview, onboarding and training stages, each with stage history and checklist readiness. HR, Operations and Partner Relationship Manager dashboards each show that role's queues, tasks, notifications and urgent flags. Operations can plan a job, check eligibility, and send it to a pool of matching partners, where the first acceptance wins. Engineering work included CSV/XLSX bulk import with a preview (up to 500 records), ten-section profile pages, blacklisting with privacy and retention rules, a seven-day trash with scheduled purges, database migrations, and a fix for private photos breaking under the browser's security policy (CSP) by serving them as authenticated blob URLs. The recruitment workflow is mapped as 118 actions, and 55 of 55 tests passed before the latest deploy. Live SMS and Google Calendar sync are the next integrations.",
+    tags: ["React", "Supabase", "PostgreSQL", "Row-Level Security", "Cloudflare Workers", "Role-Based Dashboards", "Bulk Import", "Database Migrations", "CSP / Blob URLs", "Automated Tests"]
+  },
+  m2: {
+    detail: "ADAM is the AI persona behind MMS's front desk. On the phone side I designed the receptionist's behaviour: what to collect, escalation rules, and when to transfer to a manager. I compared Retell and ElevenLabs as voice platforms and designed the architecture (Supabase call records, notifications, follow-ups, an outbound-calling scheduler), then built the call dashboard. For email, a subject-based auto-reply grew into an LLM responder on GPT event triggers. It is grounded in a master reference for tone and structure, plus service-coverage knowledge by service type and city. It replies only to seven approved scenarios, and anything else goes to a human. An inbox organiser (MIIM) labels client email automatically. It started as a pilot on one mailbox, behind safety gates, before rolling out to leadership. For quality, I wrote a 50-point scorecard across five categories for reviewing call recordings, aimed at improving the service rather than appraising staff.",
+    tags: ["Voice AI", "Retell", "ElevenLabs", "GPT Event Triggers", "Gmail", "Apps Script", "Supabase", "Vercel", "Escalation Design", "QA Scorecard"]
+  },
+  m3: {
+    detail: "A content pipeline that turns a topic bank into published LinkedIn posts with a person approving each one. Groq does fast topic research into a Notion Kanban board. Gemini drafts with system instructions tuned against the company's Marketing Bible and with separate prompts for each angle (positioning and differentiation, thought leadership). Each draft goes to a Telegram bot whose buttons approve it, ask for a revision, or publish it. Zapier runs the drafting and revision loop and the LinkedIn publisher. The whole flow is documented as an SOP and was tested end to end. I then cloned and adapted it into a personal-brand engine for the company director, with its own voice guide, opinions and content calendar.",
+    tags: ["Groq", "Gemini", "Claude Projects", "Notion API", "Zapier", "Telegram Bot", "LinkedIn", "Prompt Engineering", "Human-in-the-Loop"]
+  },
+  m4: {
+    detail: "A Python research service with its own daily scheduler. It scans Australian logistics news, channels and topics through Google APIs and Tavily. Findings go to a Telegram bot and into Notion, and a Zapier 'Master Drafter' turns them into draft posts for the company page using the same angle prompts as the content engine. All the code is on GitHub and deploys to Render from Git.",
+    tags: ["Python", "Tavily API", "Google APIs", "Render", "Telegram Bot", "Notion API", "Zapier", "Scheduling"],
+    link: "https://mmsmasterresearch.onrender.com"
+  },
+  m5: {
+    detail: "Outbound sales needed clean, relevant lists of furniture and bedding businesses across Australia. I built a Python scraping pipeline across several packages, with a deduplicator and up to 12 engines running in parallel, which produced 17,788 raw leads. Contact details were refined state by state, giving 7,178 unique leads, with businesses outside the target categories flagged. I then checked about 4,877 leads against their website, domain and LinkedIn presence, and split them into outreach lists by state for the campaigns.",
+    tags: ["Python", "Parallel Scraping", "Deduplication", "Data Cleaning", "Category Checks", "Excel", "Segmentation"]
+  },
+  m6: {
+    detail: "Several outreach campaigns, each one improving on the last. The first used Zapier, a schedule and Gemini to write a personalised email to each contact in a dormant client list, sending 100 to 150 a day. Next came a WA campaign: a Sheet lookup and loop sending two personalised HTML emails every five minutes and marking each row as sent. Then Brevo campaigns, with lists by state, personalisation tags and new creative. The Victoria send reached 863 contacts and got 182 opens, 33 unique clickers and 5 unsubscribes. A wider send hit a 13.43% hard-bounce rate and the account was suspended. The lesson was clear: verify lists before sending. Email verification is now a required step before any campaign.",
+    tags: ["Zapier", "Gemini", "Gmail", "Brevo", "Personalisation", "Throttled Sending", "Deliverability", "Email Verification"]
+  },
+  m7: {
+    detail: "An engagement engine for building visibility with target accounts. Apify watches 1,400 LinkedIn profiles for new posts on a schedule, and each new post's link goes into a Google Sheet. Gemini then drafts a comment that sounds social and human, with rules against locations and promotional jargon. Every comment is reviewed and posted by a person, never automatically. I tested it on comment samples for 100 posts and documented a main and a backup Apify workflow. It's paused while the scraping provider is replaced.",
+    tags: ["Apify", "Gemini", "Google Sheets", "Zapier", "Prompt Engineering", "Human Review"]
+  },
+  m8: {
+    detail: "A delivery quote calculator built into a client's existing order workbook. It covers VIC, QLD and SA rate models over 3,971 suburb records, each state's fuel-levy rules, add-ons, and unsupported zones. Six calculator and support tabs were added without touching the existing order tabs, and 15 calculation checks passed. Alongside it: weekly and monthly dispatch reporting by orders and CBM with week-on-week and month-on-month comparisons, postcode-to-zone mapping by distance bands, CBM-based linehaul and 3PL rate cards, and cost-model comparisons for proposals, one of which showed a 48.5% saving for a prospective client.",
+    tags: ["Google Sheets", "Excel", "Data Validation", "Pricing Models", "Postcode Mapping", "KPI Reporting"]
+  },
+  m9: {
+    detail: "Sales and operations needed to see NSW delivery coverage, not read it from a spreadsheet. The explorer loads the shared coverage workbook, previews it, and maps each suburb onto 2021 ABS suburb/locality (SAL) boundaries. You can filter by distance zone and by rate class (C concentrated, M mixed, R rural/branch), search by suburb, postcode or cluster, zoom to the selected areas, and show contact points. A data-checks panel lists any entry that couldn't be placed on the map, and the page explains that these are rate classes, not order volumes or delivery guarantees.",
+    tags: ["JavaScript", "Interactive Maps", "ABS SAL Boundaries", "Excel Ingestion", "Data Quality Checks", "GitHub Pages"],
+    link: "https://priyanshbuilds.github.io/nsw-postcode-coverage/"
+  },
+  m10: {
+    detail: "OneQuote turns MMS's warehousing and delivery rates into a self-serve estimator. You pick the service sectors, add a client reference if you like, and include extra services. Quantities are entered once, and the summary updates live with subtotal, 10% GST and total. Quotes can be copied as a summary, printed or saved as a PDF, and reset. Storage is shown as recurring and other services by quantity, with the payment terms printed on the quote.",
+    tags: ["JavaScript", "Pricing Logic", "Live Calculation", "Print / PDF", "GitHub Pages"],
+    link: "https://priyanshbuilds.github.io/OneQuote/"
+  },
+  m11: {
+    detail: "Built for the offshore office team who call Australian clients and drivers every day. Staff can search Australian suburbs and localities by name or postcode, play each one at normal or 70% speed, and look up given names used in Australia in several languages. A practice mode has you say the name aloud, then reveal the answer. Each guide is labelled as draft, provisional or verified against a source, and the page reminds staff to follow how a person says their own name. It sits alongside the Australian English and client-communication training I put together for the same team.",
+    tags: ["JavaScript", "Web Speech API", "Search", "Training Design", "GitHub Pages"],
+    link: "https://priyanshbuilds.github.io/pronunciation-library/"
+  },
+  9: {
+    detail: "A real, running personal project: a faceless YouTube Shorts channel that runs itself. Three times a day it plans a topic, checks it against real competitor data before using any compute, builds an animated explainer video, and uploads it. Every week it reads its own channel analytics and rewrites its playbook to get more views. It runs on the Claude Code CLI headlessly on a Windows machine with a local GPU, scheduled by Windows Task Scheduler, and publishes through the YouTube Data API with Postiz as the scheduling backend.",
+    tags: ["Claude Code CLI", "Autonomous Agents", "YouTube Data API", "Postiz", "Local GPU", "Windows Task Scheduler", "Self-Improving Loop"],
+    link: "https://priyanshbuilds.github.io/YT-bot-for-short/"
+  },
+  10: {
+    detail: "FaceForge AI is an open-source desktop app for real-time face swapping on a live webcam feed or a video file. It needs only one clear reference photo of the source face. How it works: each frame is captured with OpenCV, faces are found with RetinaFace (about 8 ms per frame, on the CPU), each face is turned into a 512-dimension ArcFace embedding, and the InSwapper ONNX model performs the swap on the GPU. An optional GFPGAN or GPEN pass then restores fine facial detail, and the result is drawn on a PySide6 (Qt6) preview canvas in a dark desktop interface with a provider selector and refinement sliders. Live webcam mode aims for under 50 ms of latency per frame with automatic face alignment. The same code runs on four kinds of hardware through ONNX Runtime execution providers: AMD Radeon through DirectML (the primary target, 45-60 FPS at 1080p), NVIDIA through CUDA 12 / TensorRT (60+ FPS), Apple M1-M3 through CoreML / MPS (40-60 FPS), and a CPU fallback through OpenVINO (15-25 FPS). You pick the backend with one launch flag. The application code is released under Apache 2.0 and is fully decoupled from the third-party model weights: users download the weights themselves into a models folder, so the licensing of the code and the models stays separate. The project page has the architecture, hardware matrix, a six-step setup guide and direct model download links. It is built for ethical, consent-based creative use.",
+    tags: ["Python 3.10+", "ONNX Runtime", "InsightFace", "RetinaFace", "ArcFace", "InSwapper", "GFPGAN / GPEN", "OpenCV", "PySide6 (Qt6)", "DirectML", "CUDA / TensorRT", "CoreML / MPS", "OpenVINO", "Apache 2.0"],
+    link: "https://priyanshbuilds.github.io/faceforge-ai/"
+  },
+  11: {
+    detail: "A curated directory of LLM APIs that offer permanent free tiers for text inference, for developers building side projects or prototypes without a credit card. Endpoints work with the OpenAI SDK unless noted, every entry links directly to the provider's API-key page, and a top-picks section (Gemini, Groq and others) helps newcomers choose.",
+    tags: ["LLM APIs", "OpenAI SDK", "Curation", "Developer Resources", "GitHub Pages"],
+    link: "https://priyanshbuilds.github.io/free-apis/"
+  },
   1: {
     detail: "This project began as a response to a simple constraint: workflows built on cloud-based automation platforms carry inherent data-privacy risk when handling sensitive documents, trading logic, or personal task data. To solve this, I migrated an entire automation stack, previously reliant on hosted SaaS tools, onto a self-hosted n8n instance running in Docker, deployed on WSL2/Ubuntu. This gave full control over execution environment, credentials, and data retention. Ollama was integrated to run open-source LLMs locally for inference tasks (summarization, classification, generation) without any API calls leaving the machine, while OpenClaw was layered on top to handle agentic, multi-step task execution; allowing workflows to reason, chain actions, and self-correct rather than following rigid linear logic. The result is a fully private, self-contained automation environment capable of running production-grade AI workflows with zero third-party data exposure.",
     tags: ["n8n Docker", "Ollama", "OpenClaw", "WSL2 / Ubuntu", "Local LLM Inference", "Self-Hosted Infra", "Agentic Workflows", "Data Privacy"]
@@ -1398,8 +1767,20 @@ const projectDetails = {
     tags: ["Pine Script v6", "TradingView", "XAUUSD", "MetaTrader 5", "Session-Based Filters", "Backtesting", "Signal Debugging", "Quant Strategy Design", "Algorithmic Trading"]
   },
   4: {
-    detail: "An open-source, 15-module trading education resource authored and published on GitHub, designed to walk a reader from Forex fundamentals through to custom algorithmic strategy design. The curriculum covers core market mechanics, technical and fundamental analysis, Trading Psychology (managing emotional decision-making under risk), and Risk Management (position sizing, drawdown control, risk-reward frameworks) before culminating in modules on building and backtesting custom algorithmic strategies. The material draws directly from my own applied trading practice (XAU/USD and BTC/USD strategy development) rather than being purely theoretical, and is structured for public, self-paced learning.",
-    tags: ["GitHub", "Open Source", "Forex / Crypto", "Risk Management", "Trading Psychology", "Technical Writing", "Educational Content Design", "Markdown"]
+    detail: "Forex Market Analysis: Complete Study Program (First Edition, 2026) is a 347-page textbook I wrote and released free under Creative Commons Attribution 4.0. It grew out of my own trading since 2021 and what I found missing when I started: not strategies, but one structured framework. The seven modules build on each other. Module 1 covers Forex foundations: market structure, sessions, pairs, commodities (Gold, Silver, WTI Crude, Copper), pips, lots, leverage and order types. Module 2 covers price action and candlesticks, and Module 3 chart patterns with measured targets and invalidation. Module 4 is a deep dive into ICT concepts: break of structure, order blocks, fair value gaps, liquidity, OTE, Power of Three, killzones, SMT divergence and an end-to-end trade framework. Module 5 is a deep dive into fundamentals: NFP, CPI, central-bank policy divergence, the Dollar Smile, bond-forex links, seasonality, the COT report and CME FedWatch. Module 6 covers trade planning: a no-trade filter, structural stops, confluence stacking, a lot-size calculator, a pre-trade checklist and a journal template. Module 7 covers risk management and trading psychology: risk-per-trade rules, Kelly and fixed-fractional sizing, equity-curve rules, a hard daily loss limit, the HALT rule, a cognitive-bias framework and four case studies. Every module ends with a 20-question quiz, glossary and checklist. It is published with a DOI on Zenodo (10.5281/zenodo.20073732), sold as an ebook on Amazon Kindle and Google Play Books, listed on OER Commons as an open educational resource, archived on the Internet Archive, and each module is also on Scribd and SlideShare. It is educational material, not financial advice.",
+    tags: ["Technical Writing", "Curriculum Design", "347 Pages", "7 Modules", "ICT Concepts", "Fundamental Analysis", "Risk Management", "Trading Psychology", "CC BY 4.0"],
+    link: "https://priyanshbuilds.github.io/forex-market-analysis-book/",
+    download: "assets/Forex_Market_Analysis_Priyansh_Jain.pdf",
+    pubs: [
+      ["DOI · Zenodo", "https://doi.org/10.5281/zenodo.20073732"],
+      ["Amazon Kindle", "https://www.amazon.in/dp/B0GYCLVZ4N"],
+      ["Google Play Books", "https://books.google.co.in/books/about?id=C_nWEQAAQBAJ"],
+      ["Gumroad", "https://apexpriyan.gumroad.com/l/fma"],
+      ["OER Commons", "https://oercommons.org/courseware/lesson/143437"],
+      ["Internet Archive", "https://archive.org/details/FOREXMARKETANALYSIS"],
+      ["Academia.edu", "https://www.academia.edu/166829134/Forex_Market_Analysis_A_Complete_Study_Guide"],
+      ["Flipbook", "https://online.fliphtml5.com/priyanshapex/FOREXMARKETANALYSIS/"]
+    ]
   },
   5: {
     detail: "A series of SaaS-style web application prototypes built using modern AI-native development platforms, Lovable, Codex, Emergent, and Antigravity, which allow moving from concept to functioning deployed prototype without traditional scaffolding or boilerplate setup. This includes ClearHead, an ADHD-focused brain-dump application built on Next.js 14 with Supabase for the backend, the Claude API for AI-assisted processing, and n8n for workflow automation behind the scenes. Each prototype was connected to a Supabase + PostgreSQL backend for persistent data storage, authentication, and real-time functionality, testing how far AI-native dev tools can compress the traditional idea-to-deployed-product timeline while still producing genuinely usable, backend-connected applications.",
@@ -1412,10 +1793,6 @@ const projectDetails = {
   7: {
     detail: "Cloud database backend infrastructure designed and deployed to support multiple AI-powered web applications, using Supabase (built on PostgreSQL) as the primary data layer. This covers full schema design tailored to each application's data model, authentication flows (sign-up, login, session management), Row-Level Security (RLS) policies to ensure users can only access their own data, real-time subscriptions for live data updates without manual polling, and REST API endpoints exposed via Google Cloud for external integrations. This work sits underneath several of the SaaS prototypes and tools in this portfolio, the backend layer that makes those front-end applications persistent, secure, and multi-user capable.",
     tags: ["Supabase", "PostgreSQL", "Google Cloud", "Authentication", "Row-Level Security", "Real-Time Subscriptions", "REST APIs", "Backend-as-a-Service", "Database Schema Design"]
-  },
-  8: {
-    detail: "An in-progress, structured data science portfolio built around Kaggle datasets, designed to progress deliberately from beginner to intermediate difficulty rather than jumping straight to advanced modeling. The current focus spans Exploratory Data Analysis (EDA) - understanding distributions, correlations, and data quality issues before any modeling begins - data visualization for communicating findings clearly, and foundational predictive modeling techniques. This reflects a self-directed, systematic approach to building genuine data science competency (applying frameworks from the Deloitte Data Analytics certification and the Coding Ninjas × IIT Bombay Data Analysis Masterclass) on real, messy, public datasets.",
-    tags: ["Kaggle", "Python", "EDA", "Data Visualization", "Pandas", "Predictive Modeling Basics", "Deloitte Framework", "Structured Learning", "Jupyter Notebooks"]
   }
 };
 
@@ -1443,6 +1820,29 @@ const mDesc = document.getElementById('modal-desc');
 const mTags = document.getElementById('modal-tags');
 
 pCards.forEach(card => {
+  const d = projectDetails[card.getAttribute('data-project')];
+  if (d && d.link) {
+    const a = document.createElement('a');
+    a.className = 'card-live';
+    a.href = d.link; a.target = '_blank'; a.rel = 'noopener noreferrer';
+    a.textContent = 'Open Live Page ↗';
+    a.addEventListener('click', e => {
+      e.stopPropagation();
+      gtag('event', 'live_page_click', { project_name: card.querySelector('.pc-title').textContent });
+    });
+    card.appendChild(a);
+  }
+  if (d && d.download) {
+    const dl = document.createElement('a');
+    dl.className = 'card-live card-dl';
+    dl.href = d.download; dl.setAttribute('download', '');
+    dl.textContent = 'Download PDF ↓';
+    dl.addEventListener('click', e => {
+      e.stopPropagation();
+      gtag('event', 'file_download', { file_name: d.download });
+    });
+    card.appendChild(dl);
+  }
   card.addEventListener('click', () => {
     const pid = card.getAttribute('data-project');
     const detail = projectDetails[pid];
@@ -1457,6 +1857,19 @@ pCards.forEach(card => {
     } else {
       mTags.innerHTML = card.querySelector('.ptags').innerHTML;
     }
+
+    const mLink = document.getElementById('modal-link');
+    if (detail && detail.link) { mLink.href = detail.link; mLink.hidden = false; }
+    else { mLink.hidden = true; }
+    const mDl = document.getElementById('modal-dl');
+    if (detail && detail.download) { mDl.href = detail.download; mDl.hidden = false; }
+    else { mDl.hidden = true; }
+    const mPubs = document.getElementById('modal-pubs');
+    if (detail && detail.pubs) {
+      mPubs.innerHTML = '<span class="modal-pubs-label">Published on</span>' + detail.pubs.map(([n, u]) =>
+        `<a href="${u}" target="_blank" rel="noopener noreferrer">${n} ↗</a>`).join('');
+      mPubs.hidden = false;
+    } else { mPubs.hidden = true; mPubs.innerHTML = ''; }
 
     modalOverlay.classList.add('active');
     document.querySelector('.modal-content').scrollTop = 0;
