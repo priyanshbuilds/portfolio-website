@@ -12,9 +12,9 @@
 </script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Priyansh Jain — Applied AI & Automation Engineer</title>
+<title>Priyansh Jain | Applied AI & Automation Engineer</title>
 <meta name="description" content="Priyansh Jain builds production AI systems: a transport CRM, an AI front desk for calls and email, content and research engines, and lead-data pipelines for an Australian logistics company.">
-<meta property="og:title" content="Priyansh Jain — Applied AI & Automation Engineer">
+<meta property="og:title" content="Priyansh Jain | Applied AI & Automation Engineer">
 <meta property="og:description" content="Production AI systems for real operations: CRM, AI receptionist, content engines, lead pipelines.">
 <meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -91,7 +91,7 @@ nav{
   display:flex;align-items:center;
   padding:110px 80px 70px;overflow:hidden;
 }
-#hero-canvas{position:absolute;inset:0;width:100%;height:100%;opacity:0.45}
+#hero-canvas{position:absolute;inset:0;width:100%;height:100%;opacity:1}
 .hero-wrap{position:relative;z-index:2;max-width:780px}
 .hero-badge{
   display:inline-flex;align-items:center;gap:9px;
@@ -694,6 +694,137 @@ footer{
 .modal-tags .ptag {
   font-size: 11.5px; padding: 5px 12px;
 }
+
+/* ── shared: case cards with a visual ── */
+.case-split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,48%);gap:30px;align-items:center}
+.case-body{display:flex;flex-direction:column;gap:12px;min-width:0}
+@media(max-width:880px){.case-split{grid-template-columns:1fr}}
+@media(min-width:1100px){.hero-sub-role{max-width:600px}}
+.demo-wake{font-family:var(--fm);font-size:10.5px;color:#ffbd2e;letter-spacing:0.03em}
+
+/* ── screen tour (Driver CRM, OneQuote) ── */
+.tour{position:relative;min-width:0}
+.tour-frame{position:relative;border-radius:10px;overflow:hidden;aspect-ratio:var(--ar,1194/746);background:#0b1116;
+  border:1px solid rgba(0,255,136,0.35);box-shadow:0 0 0 1px rgba(0,255,136,0.06),0 0 26px rgba(0,255,136,0.12),0 20px 50px rgba(0,0,0,0.5)}
+.tour-frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top left;
+  opacity:0;transform:scale(1.06);transition:opacity 0.8s ease}
+.tour-frame img.on{opacity:1;animation:tourPan 5.2s ease-out forwards}
+@keyframes tourPan{from{transform:scale(1.06) translate(1.2%,1%)}to{transform:scale(1.0) translate(0,0)}}
+.tour-hl{position:absolute;border:1.5px solid var(--neon);border-radius:8px;box-shadow:0 0 0 2000px rgba(7,9,11,0.28),0 0 18px rgba(0,255,136,0.55),inset 0 0 14px rgba(0,255,136,0.18);
+  transition:left 0.9s cubic-bezier(.2,.7,.2,1),top 0.9s cubic-bezier(.2,.7,.2,1),width 0.9s cubic-bezier(.2,.7,.2,1),height 0.9s cubic-bezier(.2,.7,.2,1),opacity 0.4s;pointer-events:none}
+.tour-tabs{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.tour-tabs button{font-family:var(--fm);font-size:10px;letter-spacing:0.05em;color:var(--gray);background:transparent;
+  border:1px solid var(--border-faint);border-radius:20px;padding:4px 10px;cursor:pointer;transition:all var(--t);position:relative;overflow:hidden}
+.tour-tabs button.on{color:var(--neon);border-color:var(--border);background:var(--neon-faint)}
+.tour-tabs button.on::after{content:'';position:absolute;left:0;bottom:0;height:2px;background:var(--neon);animation:tourBar var(--dur,4.2s) linear forwards}
+@keyframes tourBar{from{width:0}to{width:100%}}
+.tour-top{margin:-4px 0 6px}
+@media(prefers-reduced-motion:reduce){.tour-frame img.on{animation:none;transform:none}.tour-tabs button.on::after{animation:none;width:100%}}
+
+/* ── ADAM: exploded view inside the card ── */
+.xv-wrap{margin-top:6px;border-top:1px solid var(--border-faint);padding-top:8px}
+.xv-stage{--e:0;position:relative;height:clamp(380px,42vw,520px);perspective:2400px;display:flex;align-items:center;justify-content:center;
+  background:radial-gradient(ellipse at 42% 62%,rgba(0,255,136,calc(0.04 + 0.08 * var(--e))),transparent 62%)}
+.xv-floor{position:absolute;left:8%;right:30%;bottom:6%;height:46%;opacity:calc(0.25 + 0.5 * var(--e));
+  background-image:linear-gradient(rgba(0,255,136,0.12) 1px,transparent 1px),linear-gradient(90deg,rgba(0,255,136,0.12) 1px,transparent 1px);
+  background-size:34px 34px;transform:perspective(600px) rotateX(62deg);transform-origin:bottom;mask-image:radial-gradient(ellipse at center,#000 30%,transparent 72%);-webkit-mask-image:radial-gradient(ellipse at center,#000 30%,transparent 72%)}
+.xv-scene{--w:min(560px,46vw);position:relative;width:var(--w);aspect-ratio:1194/746;margin-right:18%;
+  transform-style:preserve-3d;
+  transform:rotateX(calc(14deg + 36deg * var(--e))) rotateZ(calc(-6deg - 20deg * var(--e)))}
+.xv-base{position:absolute;inset:-1.5%;border-radius:12px;background:#0b1116;border:1px solid rgba(0,255,136,0.25);
+  box-shadow:0 0 30px rgba(0,255,136,calc(0.06 + 0.16 * var(--e))),0 30px 80px rgba(0,0,0,0.6)}
+.xv-layer{position:absolute;transform-style:preserve-3d;transform:translateZ(calc(var(--z) * 0.62px * var(--e)))}
+.xv-layer img{display:block;width:100%;height:100%;border-radius:4px;
+  box-shadow:0 0 0 1px rgba(0,255,136,calc(0.15 + 0.6 * var(--e))),0 0 calc(22px * var(--e)) rgba(0,255,136,calc(0.35 * var(--e))),0 calc(14px * var(--e)) calc(30px * var(--e)) rgba(0,0,0,0.55)}
+.xv-anchor{position:absolute;top:50%;width:1px;height:1px}
+.xv-overlay{position:absolute;inset:0;pointer-events:none}
+.xv-lines{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.xv-lines line{stroke:var(--neon);stroke-width:1;opacity:calc((var(--e) - 0.4) * 1.6);stroke-dasharray:3 4}
+.xv-lines circle{fill:var(--neon);opacity:calc((var(--e) - 0.4) * 2);filter:drop-shadow(0 0 4px var(--neon))}
+.xv-label{position:absolute;left:0;top:0;max-width:230px;opacity:calc((var(--e) - 0.45) * 2.2);
+  font-family:var(--fm);font-size:11px;line-height:1.45;color:var(--gray);
+  background:rgba(7,9,11,0.9);border:1px solid var(--border);border-radius:6px;padding:7px 10px;box-shadow:0 0 14px rgba(0,255,136,0.08)}
+.xv-label b{display:block;color:var(--neon);font-size:10px;letter-spacing:0.12em;text-transform:uppercase;font-weight:700;text-shadow:var(--neon-text)}
+@media(max-width:880px){
+  .xv-stage{height:360px}
+  .xv-scene{--w:74vw;margin-right:0}
+  .xv-overlay{display:none}
+}
+
+/* ── lead tables (before / after + LinkedIn) ── */
+.lt-switch{display:inline-flex;gap:4px;padding:3px;border:1px solid var(--border-faint);border-radius:8px;align-self:flex-start}
+.lt-switch button{font-family:var(--fm);font-size:11px;color:var(--gray);background:transparent;border:0;border-radius:6px;padding:6px 12px;cursor:pointer}
+.lt-switch button.on{color:#07090b;background:var(--neon);box-shadow:var(--neon-glow)}
+.lt-panel[hidden]{display:none}
+.ba{position:relative;border-radius:10px;overflow:hidden;border:1px solid var(--border);--p:50%;user-select:none;touch-action:pan-y;cursor:ew-resize;background:#0b1116}
+.ba-before{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--p)) 0 0);background:#0d1014}
+.ba-line{position:absolute;top:0;bottom:0;left:var(--p);width:2px;margin-left:-1px;background:var(--neon);box-shadow:0 0 12px var(--neon)}
+.ba-knob{position:absolute;top:50%;left:var(--p);width:36px;height:36px;margin:-18px 0 0 -18px;border-radius:50%;
+  background:#07090b;border:2px solid var(--neon);box-shadow:var(--neon-glow);display:flex;align-items:center;justify-content:center;
+  color:var(--neon);font-family:var(--fm);font-size:13px;font-weight:700;pointer-events:none}
+.ba input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0;z-index:3}
+.ba input:focus-visible ~ .ba-knob{outline:2px solid #fff;outline-offset:3px}
+.lt{width:100%;border-collapse:collapse;font-family:var(--fm);font-size:11px;table-layout:fixed}
+.lt th{text-align:left;font-weight:700;font-size:9.5px;letter-spacing:0.1em;text-transform:uppercase;padding:10px 10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lt td{padding:8px 10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border-top:1px solid rgba(255,255,255,0.04)}
+.lt-after th{color:var(--neon);background:rgba(0,255,136,0.06);border-bottom:1px solid var(--border)}
+.lt-after td{color:var(--white)}
+.lt-after td.ok::after{content:' ✓';color:var(--neon)}
+.lt-before th{color:#ffbd2e;background:rgba(255,189,46,0.06);border-bottom:1px solid rgba(255,189,46,0.3)}
+.lt-before td{color:#9aa7b4}
+.lt .miss{color:#ff5f57;opacity:0.85;font-style:italic}
+.lt .bad{color:#ff5f57}
+.lt .junk{color:#ffbd2e}
+.lt .junk::after{content:'not furniture';margin-left:6px;font-size:8.5px;padding:1px 5px;border-radius:3px;border:1px solid rgba(255,189,46,0.45);color:#ffbd2e;font-style:normal}
+.lt col.c-co{width:27%}.lt col.c-em{width:19%}.lt col.c-ph{width:14%}.lt col.c-web{width:16%}.lt col.c-loc{width:11%}.lt col.c-st{width:6%}.lt col.c-pc{width:8%}
+.ba-legend{display:flex;justify-content:space-between;gap:10px;margin-bottom:8px}
+.ba-legend span{font-family:var(--fm);font-size:10.5px;padding:4px 9px;border-radius:4px;letter-spacing:0.05em}
+.ba-tag-l{color:#ffbd2e;border:1px solid rgba(255,189,46,0.4)}
+.ba-tag-r{color:var(--neon);border:1px solid var(--border)}
+.li-stats{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.li-stats span{font-family:var(--fm);font-size:10.5px;color:var(--white);border:1px solid var(--border);border-radius:20px;padding:4px 10px;background:var(--neon-faint)}
+.li-stats b{color:var(--neon)}
+.lt-li{border:1px solid var(--border);border-radius:10px;overflow:hidden}
+.lt-li .lt th{color:var(--neon);background:rgba(0,255,136,0.06);border-bottom:1px solid var(--border)}
+.lt-li .lt td{color:var(--white)}
+.lt-li col.l-nm{width:12%}.lt-li col.l-ti{width:26%}.lt-li col.l-co{width:20%}.lt-li col.l-se{width:11%}.lt-li col.l-sz{width:10%}.lt-li col.l-em{width:21%}
+@media(max-width:760px){
+  .lt .c-web-c,.lt .c-loc-c,.lt .c-ph-c,.lt .c-st-c,.lt-li .l-sz-c,.lt-li .l-ti-c{display:none}
+  .lt col.c-co{width:44%}.lt col.c-em{width:38%}.lt col.c-pc{width:18%}
+  .lt .junk::after{display:none}
+  .ba-legend span{font-size:9.5px}
+  .lt{font-size:10px}
+}
+
+/* ── LIVE DEMOS: image accordion ── */
+.demo-acc{display:flex;gap:14px;height:540px}
+.demo-acc .demo-card{flex:1 1 0;min-width:0;overflow:hidden;justify-content:flex-end;padding:24px;
+  transition:flex-grow 0.55s cubic-bezier(.2,.7,.2,1),border-color var(--t),box-shadow var(--t);cursor:pointer}
+.demo-acc .demo-card:hover{transform:none}
+.demo-acc .demo-actions{margin-top:0;padding-top:6px}
+.demo-acc .demo-card.is-open{flex-grow:3.4;border-color:var(--border);box-shadow:0 10px 40px rgba(0,255,136,0.08)}
+.demo-shot{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top center;
+  opacity:0.22;filter:saturate(0.85);transition:opacity 0.5s ease,transform 0.8s ease}
+.demo-acc .demo-card::after{content:'';position:absolute;inset:0;
+  background:linear-gradient(180deg,rgba(15,24,32,0) 0%,rgba(15,24,32,0.2) 40%,rgba(15,24,32,0.9) 62%,rgba(15,24,32,0.99) 80%)}
+.demo-acc .demo-card.is-open .demo-shot{opacity:1;transform:scale(1.01)}
+.demo-acc .demo-card > *:not(.demo-shot){position:relative;z-index:1}
+.demo-acc .demo-card .demo-status{position:absolute;z-index:2;transition:opacity 0.3s ease}
+.demo-acc .demo-card:not(.is-open) .demo-status{opacity:0}
+.demo-acc .demo-card .pc-title{word-break:break-word}
+.demo-acc .demo-card .pc-desc,.demo-acc .demo-card .ptags,.demo-acc .demo-card .demo-actions,.demo-acc .demo-card .demo-wake{
+  max-height:0;opacity:0;overflow:hidden;transition:max-height 0.5s ease,opacity 0.35s ease;flex:none}
+.demo-acc .demo-card.is-open .pc-desc,.demo-acc .demo-card.is-open .ptags,.demo-acc .demo-card.is-open .demo-wake{max-height:220px;opacity:1}
+.demo-acc .demo-card.is-open .demo-actions{max-height:80px;opacity:1;overflow:visible}
+@media(max-width:880px){
+  .demo-acc{flex-direction:column;height:auto}
+  .demo-acc .demo-card{padding-top:224px;flex:none}
+  .demo-acc .demo-card .pc-desc,.demo-acc .demo-card .ptags,.demo-acc .demo-card .demo-actions,.demo-acc .demo-card .demo-wake{max-height:none;opacity:1;overflow:visible}
+  .demo-shot,.demo-acc .demo-card:not(.is-open) .demo-shot{height:240px;opacity:0.95}
+  .demo-acc .demo-card:not(.is-open) .demo-status{opacity:1}
+  .demo-acc .demo-card::after{background:linear-gradient(180deg,rgba(15,24,32,0) 0,rgba(15,24,32,0.3) 150px,rgba(15,24,32,1) 240px)}
+}
+@media(prefers-reduced-motion:reduce){.demo-acc .demo-card,.demo-shot{transition:none}}
 </style>
 </head>
 <body>
@@ -764,7 +895,7 @@ footer{
 <!-- ── SKILLS BAR ── -->
 <div id="skills-bar">
   <div class="skills-inner">
-    <span class="skills-label">Core Skills —</span>
+    <span class="skills-label">Core Skills:</span>
     <span class="skill-pill">AI Workflow Automation</span>
     <span class="skill-pill">Voice &amp; Email AI Agents</span>
     <span class="skill-pill">Full-Stack Web Apps</span>
@@ -786,28 +917,36 @@ footer{
 
     <div class="pc case case-wide reveal" data-project="m1">
       <div class="case-status"><span class="sdot s-live"></span> Live · in development</div>
-      <span class="pc-num">01 · Full-Stack App</span>
-      <h3 class="pc-title">Driver Recruitment &amp; Transport CRM</h3>
-      <p class="pc-desc">A production web app that runs driver recruitment and transport partners from first application to job dispatch. It has public and private candidate forms, HR, Ops and partner-manager dashboards, bulk import, job planning with eligibility checks, and offers to a partner pool where the first to accept wins.</p>
-      <div class="case-metrics">
-        <div><b>118</b><span>workflow actions mapped</span></div>
-        <div><b>55/55</b><span>tests passing</span></div>
-        <div><b>500</b><span>rows per bulk import</span></div>
+      <div class="case-split">
+        <div class="case-body">
+          <span class="pc-num">01 · Full-Stack App</span>
+          <h3 class="pc-title">Transport Workforce Platform: Recruitment to Dispatch</h3>
+          <p class="pc-desc">A production web app that runs driver recruitment and transport partners from first application to job dispatch. It has public and private candidate forms, HR, Ops and partner-manager dashboards, bulk import, job planning with eligibility checks, and offers to a partner pool where the first to accept wins.</p>
+          <div class="case-metrics">
+            <div><b>118</b><span>workflow actions mapped</span></div>
+            <div><b>55/55</b><span>tests passing</span></div>
+            <div><b>500</b><span>rows per bulk import</span></div>
+          </div>
+          <div class="ptags">
+            <span class="ptag">React</span>
+            <span class="ptag">Supabase</span>
+            <span class="ptag">PostgreSQL</span>
+            <span class="ptag">Cloudflare Workers</span>
+            <span class="ptag">Role-Based Access</span>
+            <span class="ptag">TypeScript</span>
+            <span class="ptag">Twilio SMS</span>
+            <span class="ptag">OCR</span>
+          </div>
+          <span class="case-more">Read case study →</span>
+        </div>
+        <div class="tour" data-tour="crm" style="--ar:1194/746"><div class="tour-frame"><img src="assets/img/crm-1.webp" alt="Dashboard with applicants, available operators, assignments and items needing attention" loading="lazy" data-hl="16.8,19,81.4,15.6" class="on"><img src="assets/img/crm-2.webp" alt="Find transport: describe a job and shortlist operators" loading="lazy" data-hl="16.8,19.2,81.4,21.5"><img src="assets/img/crm-3.webp" alt="Operator directory with vehicles, lanes, availability and rates" loading="lazy" data-hl="66,38.5,21,61"><img src="assets/img/crm-4.webp" alt="Applicant pipeline with stages, follow-ups and next actions" loading="lazy" data-hl="44.8,47,23,52"><i class="tour-hl"></i></div><div class="tour-tabs"><button type="button" class="on">Dashboard</button><button type="button">Find transport</button><button type="button">Operators</button><button type="button">Applicants</button></div></div>
       </div>
-      <div class="ptags">
-        <span class="ptag">React</span>
-        <span class="ptag">Supabase</span>
-        <span class="ptag">PostgreSQL</span>
-        <span class="ptag">Cloudflare Workers</span>
-        <span class="ptag">Role-Based Access</span>
-      </div>
-      <span class="case-more">Read case study →</span>
     </div>
 
     <div class="pc case case-wide reveal" data-project="m2">
       <div class="case-status"><span class="sdot s-pilot"></span> Pilot</div>
       <span class="pc-num">02 · AI Agents</span>
-      <h3 class="pc-title">ADAM: AI Front Desk for Calls &amp; Email</h3>
+      <h3 class="pc-title">ADAM: Voice &amp; Email AI Agent</h3>
       <p class="pc-desc">One AI persona across several channels. It covers a voice receptionist with a call dashboard and outbound scheduler, LLM email replies for seven approved scenarios with escalation to a human, an inbox that labels client email automatically, and a 50-point scorecard for reviewing call quality.</p>
       <div class="case-metrics">
         <div><b>7</b><span>email scenarios automated</span></div>
@@ -821,13 +960,19 @@ footer{
         <span class="ptag">Supabase</span>
         <span class="ptag">Vercel</span>
       </div>
+      <div class="xv-wrap" aria-hidden="true">
+        <div class="xv-stage"><div class="xv-floor"></div>
+          <div class="xv-scene"><div class="xv-base"></div><div class="xv-layer" style="--z:0;left:2.680%;top:57.909%;width:94.640%;height:42.091%"><img src="assets/img/xv-4-table.webp" alt="" loading="lazy"><i class="xv-anchor" style="left:99.5%"></i></div><div class="xv-layer" style="--z:70;left:2.680%;top:38.874%;width:94.640%;height:19.035%"><img src="assets/img/xv-3-filters.webp" alt="" loading="lazy"><i class="xv-anchor" style="left:50%"></i></div><div class="xv-layer" style="--z:140;left:0.000%;top:13.941%;width:100.000%;height:23.861%"><img src="assets/img/xv-2-counters.webp" alt="" loading="lazy"><i class="xv-anchor" style="left:44%"></i></div><div class="xv-layer" style="--z:210;left:0.000%;top:0.000%;width:100.000%;height:12.332%"><img src="assets/img/xv-1-header.webp" alt="" loading="lazy"><i class="xv-anchor" style="left:40%"></i></div><div class="xv-layer" style="--z:290;left:57.621%;top:0.000%;width:42.379%;height:100.000%"><img src="assets/img/xv-5-detail.webp" alt="" loading="lazy"><i class="xv-anchor" style="left:99.5%"></i></div></div>
+          <div class="xv-overlay"><svg class="xv-lines"></svg><span class="xv-label"><b>Call log</b>Every call, stored in Supabase</span><span class="xv-label"><b>Filters</b>Type · direction · status · follow-up</span><span class="xv-label"><b>Live counters</b>Needs follow-up · escalated</span><span class="xv-label"><b>Access</b>Staff and demo accounts</span><span class="xv-label"><b>Call detail</b>AI summary · reason · call type</span></div>
+        </div>
+      </div>
       <span class="case-more">Read case study →</span>
     </div>
 
     <div class="pc case reveal" data-project="m3">
       <div class="case-status"><span class="sdot s-live"></span> Live</div>
       <span class="pc-num">03 · Content Automation</span>
-      <h3 class="pc-title">LinkedIn Content Engine</h3>
+      <h3 class="pc-title">Omnichannel Content Engine (any platform, any format)</h3>
       <p class="pc-desc">A pipeline that finds topics, drafts posts with a set of angle-specific prompts, sends each draft to Telegram for one-tap approval or revision, and publishes to LinkedIn. It was later cloned for the company director's personal brand.</p>
       <div class="ptags">
         <span class="ptag">Groq</span>
@@ -842,7 +987,7 @@ footer{
     <div class="pc case reveal" data-project="m4">
       <div class="case-status"><span class="sdot s-live"></span> Live</div>
       <span class="pc-num">04 · Research Engine</span>
-      <h3 class="pc-title">Open Logistics Research Engine</h3>
+      <h3 class="pc-title">Autonomous Market Research Agent</h3>
       <p class="pc-desc">A scheduled Python service that scans Australian logistics news and channels, sends updates to Telegram and Notion, and hands the findings to an automated drafter for the company page.</p>
       <div class="ptags">
         <span class="ptag">Python</span>
@@ -854,15 +999,32 @@ footer{
       <span class="case-more">Read case study →</span>
     </div>
 
-    <div class="pc case reveal" data-project="m5">
+    <div class="pc case case-wide reveal" data-project="m5">
       <div class="case-status"><span class="sdot s-done"></span> Delivered</div>
       <span class="pc-num">05 · Data Pipeline</span>
-      <h3 class="pc-title">Lead Scraping &amp; Verification Pipeline</h3>
+      <h3 class="pc-title">Parallel Lead Scraping &amp; Verification Pipeline</h3>
       <p class="pc-desc">A Python scraper running up to 12 engines in parallel with deduplication, followed by category checks against each lead's website, domain and LinkedIn. The output was state-by-state outreach lists.</p>
+      <div class="lt-switch" role="tablist"><button type="button" class="on" data-lt="biz">Business scrape</button><button type="button" data-lt="li">LinkedIn contacts</button></div>
+      <div class="lt-panel" data-panel="biz">
+        <div class="ba-legend"><span class="ba-tag-l">◂ Raw scrape · 17,788 rows</span><span class="ba-tag-r">Verified · 3,196 leads ▸</span></div>
+        <figure class="ba" data-ba style="margin:0">
+          <table class="lt lt-after"><colgroup><col class="c-co"><col class="c-em"><col class="c-ph"><col class="c-web"><col class="c-loc"><col class="c-st"><col class="c-pc"></colgroup><thead><tr><th>Company</th><th>Email</th><th class="c-ph-c">Direct phone</th><th class="c-web-c">Website</th><th class="c-loc-c">Locality</th><th class="c-st-c">State</th><th>Postcode</th></tr></thead><tbody><tr><td>Academy Upholstery</td><td>info@academyu•••.com.au</td><td class="c-ph-c">+61 2 6292 3626</td><td class="c-web-c">academyupholstery.com.au</td><td class="c-loc-c">Fadden</td><td class="c-st-c">ACT</td><td class="ok">2904</td></tr><tr><td>Cosy Bear Mattress</td><td>enquiries@cosy•••.com.au</td><td class="c-ph-c">+61 403 938 871</td><td class="c-web-c">cosybear.com.au</td><td class="c-loc-c">Akuna Bay</td><td class="c-st-c">NSW</td><td class="ok">2084</td></tr><tr><td>Sleep Solutions</td><td>enquiries@sleepso•••.com.au</td><td class="c-ph-c">+61 1300 139 35</td><td class="c-web-c">sleepsolutions.com.au</td><td class="c-loc-c">Manly</td><td class="c-st-c">NSW</td><td class="ok">2095</td></tr><tr><td>4phase Office Furniture</td><td>sales@4ph•••.com.au</td><td class="c-ph-c">+61 7 3300 2111</td><td class="c-web-c">4phase.com.au</td><td class="c-loc-c">Jamboree Heights</td><td class="c-st-c">QLD</td><td class="ok">4074</td></tr><tr><td>Cloncurry Furniture &amp; Bedding</td><td>enquiries@clon•••.com.au</td><td class="c-ph-c">+61 7 4742 1107</td><td class="c-web-c">cloncurry.com.au</td><td class="c-loc-c">Cloncurry</td><td class="c-st-c">QLD</td><td class="ok">4824</td></tr><tr><td>Abbey Upholstery</td><td>enquiries@abbeyup•••.com.au</td><td class="c-ph-c">+61 411 730 330</td><td class="c-web-c">abbeyupholstery.com.au</td><td class="c-loc-c">Cowandilla</td><td class="c-st-c">SA</td><td class="ok">5033</td></tr><tr><td>Foamland</td><td>enquiries@foam•••.com.au</td><td class="c-ph-c">+61 3 6231 2087</td><td class="c-web-c">foamland.com.au</td><td class="c-loc-c">Hobart</td><td class="c-st-c">TAS</td><td class="ok">7001</td></tr><tr><td>MOYO LIVING</td><td>enquiries@moyol•••.com.au</td><td class="c-ph-c">+61 418 727 500</td><td class="c-web-c">moyoliving.com.au</td><td class="c-loc-c">Mornington</td><td class="c-st-c">VIC</td><td class="ok">3931</td></tr><tr><td>Simply Sleep</td><td>enquiry@simpl•••.com.au</td><td class="c-ph-c">+61 3 8678 3033</td><td class="c-web-c">simplysleep.com.au</td><td class="c-loc-c">Monash University</td><td class="c-st-c">VIC</td><td class="ok">3800</td></tr><tr><td>Chamford Interiors</td><td>enquiries@chamford•••.com.au</td><td class="c-ph-c">+61 434 296 040</td><td class="c-web-c">chamfordinteriors.com.au</td><td class="c-loc-c">Langford</td><td class="c-st-c">WA</td><td class="ok">6147</td></tr></tbody></table>
+          <div class="ba-before"><table class="lt lt-before"><colgroup><col class="c-co"><col class="c-em"><col class="c-ph"><col class="c-web"><col class="c-loc"><col class="c-st"><col class="c-pc"></colgroup><thead><tr><th>Company</th><th>Email</th><th class="c-ph-c">Direct phone</th><th class="c-web-c">Website</th><th class="c-loc-c">Locality</th><th class="c-st-c">State</th><th>Postcode</th></tr></thead><tbody><tr><td class="junk">Liquorland Banksia Grove</td><td><span class="miss">missing</span></td><td class="c-ph-c">+61 8 9406 2880</td><td class="c-web-c"><span class="miss">missing</span></td><td class="c-loc-c">Banksia Grove</td><td class="c-st-c">WA</td><td class="bad">1001</td></tr><tr><td class="">Homecraft Textiles</td><td><span class="miss">missing</span></td><td class="c-ph-c">+61 8 9355 4222</td><td class="c-web-c"><span class="miss">missing</span></td><td class="c-loc-c">Bentley</td><td class="c-st-c">WA</td><td class="bad">1039</td></tr><tr><td class="">Luxe Furniture and Homewares</td><td><span class="miss">missing</span></td><td class="c-ph-c"><span class="miss">missing</span></td><td class="c-web-c"><span class="miss">missing</span></td><td class="c-loc-c">Eglinton</td><td class="c-st-c">WA</td><td class="bad">1048</td></tr><tr><td class="junk">Pit Stop Bakery &amp; Lunch Bar</td><td><span class="miss">missing</span></td><td class="c-ph-c">+61 468 874 455</td><td class="c-web-c"><span class="miss">missing</span></td><td class="c-loc-c">Anketell</td><td class="c-st-c">WA</td><td class="bad">1061</td></tr><tr><td class="junk">PLE Computers</td><td><span class="miss">missing</span></td><td class="c-ph-c">+61 8 6316 3882</td><td class="c-web-c"><span class="miss">missing</span></td><td class="c-loc-c">Bentley</td><td class="c-st-c">WA</td><td class="bad">1083</td></tr><tr><td class="">The Hong Kong Furniture Co.</td><td><span class="miss">missing</span></td><td class="c-ph-c">+61 8 9358 2908</td><td class="c-web-c"><span class="miss">missing</span></td><td class="c-loc-c">Bentley</td><td class="c-st-c">WA</td><td class="bad">1115</td></tr><tr><td class="junk">Petstock Bentley</td><td><span class="miss">missing</span></td><td class="c-ph-c">+61 8 9258 9093</td><td class="c-web-c"><span class="miss">missing</span></td><td class="c-loc-c">Bentley</td><td class="c-st-c">WA</td><td class="bad">1126</td></tr><tr><td class="">Linen Republic</td><td><span class="miss">missing</span></td><td class="c-ph-c"><span class="miss">missing</span></td><td class="c-web-c"><span class="miss">missing</span></td><td class="c-loc-c">West Perth</td><td class="c-st-c">WA</td><td class="bad">1139</td></tr><tr><td class="junk">Alkoomi Wines</td><td><span class="miss">missing</span></td><td class="c-ph-c">+61 8 9855 2229</td><td class="c-web-c">alkoomiwines.com.au</td><td class="c-loc-c">Frankland</td><td class="c-st-c">WA</td><td class="bad">1141</td></tr><tr><td class="junk">Jaycar Electronics Armadale</td><td><span class="miss">missing</span></td><td class="c-ph-c">+61 8 6496 0182</td><td class="c-web-c"><span class="miss">missing</span></td><td class="c-loc-c">Armadale</td><td class="c-st-c">WA</td><td class="bad">1256</td></tr></tbody></table></div>
+          <div class="ba-line"></div>
+          <input type="range" min="0" max="100" value="50" step="0.5" aria-label="Compare the raw scrape with the verified list">
+          <div class="ba-knob">⟷</div>
+        </figure>
+      </div>
+      <div class="lt-panel" data-panel="li" hidden>
+        <div class="li-stats"><span><b>10,663</b> contacts</span><span><b>1,399</b> companies</span><span><b>10,659</b> with work email</span><span>Furniture &amp; retail decision makers</span></div>
+        <div class="lt-li"><table class="lt"><colgroup><col class="l-nm"><col class="l-ti"><col class="l-co"><col class="l-se"><col class="l-sz"><col class="l-em"></colgroup><thead><tr><th>Name</th><th class="l-ti-c">Title</th><th>Company</th><th>Seniority</th><th class="l-sz-c">Employees</th><th>Email</th></tr></thead><tbody><tr><td>K. B.</td><td class="l-ti-c">Sr Developer</td><td>Harvey Norman</td><td>Senior</td><td class="l-sz-c">6,700</td><td>k•••@au.harveynorman.com</td></tr><tr><td>J. D.</td><td class="l-ti-c">Store Manager</td><td>OZ Design</td><td>Manager</td><td class="l-sz-c">130</td><td>j•••@ozdesign.com.au</td></tr><tr><td>A. V.</td><td class="l-ti-c">Area Sales Manager</td><td>Adairs Retail Group</td><td>Manager</td><td class="l-sz-c">1,900</td><td>a•••@adairs.com.au</td></tr><tr><td>D. J.</td><td class="l-ti-c">Engineering Manager</td><td>Jardan Australia</td><td>Manager</td><td class="l-sz-c">140</td><td>d•••@jardan.com.au</td></tr><tr><td>I. N.</td><td class="l-ti-c">Design Consultant</td><td>King Living</td><td>Entry</td><td class="l-sz-c">1,200</td><td>i•••@kingliving.com.au</td></tr><tr><td>B. W.</td><td class="l-ti-c">National HR Manager</td><td>Winc Australia</td><td>Manager</td><td class="l-sz-c">1,100</td><td>b•••@winc.com.au</td></tr><tr><td>S. R.</td><td class="l-ti-c">Finance Manager</td><td>Sealy of Australia</td><td>Manager</td><td class="l-sz-c">800</td><td>s•••@sealy.com.au</td></tr><tr><td>S. F.</td><td class="l-ti-c">Head of Business Operations &amp; Strategy</td><td>Amart Furniture</td><td>Head</td><td class="l-sz-c">730</td><td>s•••@amart.com.au</td></tr><tr><td>K. S.</td><td class="l-ti-c">Accounts</td><td>Zenith Interiors</td><td>Entry</td><td class="l-sz-c">280</td><td>k•••@zenithinteriors.com</td></tr><tr><td>A. S.</td><td class="l-ti-c">Sales &amp; Project Consultant</td><td>BFX Furniture</td><td>Entry</td><td class="l-sz-c">260</td><td>a•••@bfx.com.au</td></tr></tbody></table></div>
+      </div>
       <div class="case-metrics">
         <div><b>17,788</b><span>raw</span></div>
         <div><b>7,178</b><span>unique</span></div>
         <div><b>4,877</b><span>category-checked</span></div>
+        <div><b>3,196</b><span>verified</span></div>
+        <div><b>10,663</b><span>LinkedIn contacts</span></div>
       </div>
       <div class="ptags">
         <span class="ptag">Python</span>
@@ -876,7 +1038,7 @@ footer{
     <div class="pc case reveal" data-project="m6">
       <div class="case-status"><span class="sdot s-retired"></span> Retired · lessons applied</div>
       <span class="pc-num">06 · Outreach Automation</span>
-      <h3 class="pc-title">AI-Personalised B2B Email Campaigns</h3>
+      <h3 class="pc-title">LLM-Personalised Outreach Engine (Marketing)</h3>
       <p class="pc-desc">Zapier campaigns where Gemini writes a personalised email to each contact, sent in throttled loops that mark each row as sent. The largest was a Brevo send across Victoria. A bounce-rate suspension became the reason to add email verification.</p>
       <div class="case-metrics">
         <div><b>863</b><span>contacts, VIC send</span></div>
@@ -895,7 +1057,7 @@ footer{
     <div class="pc case reveal" data-project="m7">
       <div class="case-status"><span class="sdot s-pilot"></span> Paused</div>
       <span class="pc-num">07 · Social Automation</span>
-      <h3 class="pc-title">LinkedIn Comment Engine</h3>
+      <h3 class="pc-title">Target-Account Engagement Engine</h3>
       <p class="pc-desc">Watches 1,400 target profiles for new posts, collects each post's link into a Sheet, and has Gemini draft a natural comment. A person reviews every comment and posts it by hand.</p>
       <div class="ptags">
         <span class="ptag">Apify</span>
@@ -906,29 +1068,10 @@ footer{
       <span class="case-more">Read case study →</span>
     </div>
 
-    <div class="pc case reveal" data-project="m8">
-      <div class="case-status"><span class="sdot s-live"></span> In use</div>
-      <span class="pc-num">08 · Pricing &amp; Ops Data</span>
-      <h3 class="pc-title">Delivery Quote Calculator &amp; Ops Reporting</h3>
-      <p class="pc-desc">A quote calculator built into a client's order workbook that maps postcodes and suburbs to zones, with each state's fuel-levy rules. Also weekly and monthly dispatch reporting and cost-model analysis for proposals.</p>
-      <div class="case-metrics">
-        <div><b>3,971</b><span>suburbs mapped</span></div>
-        <div><b>15/15</b><span>calc checks</span></div>
-        <div><b>48.5%</b><span>modelled saving</span></div>
-      </div>
-      <div class="ptags">
-        <span class="ptag">Google Sheets</span>
-        <span class="ptag">Excel</span>
-        <span class="ptag">Data Validation</span>
-        <span class="ptag">Pricing Models</span>
-      </div>
-      <span class="case-more">Read case study →</span>
-    </div>
-
-    <div class="pc case case-wide reveal" data-project="m9">
+    <div class="pc case reveal" data-project="m9">
       <div class="case-status"><span class="sdot s-live"></span> Live page</div>
-      <span class="pc-num">09 · Geo Data Tool</span>
-      <h3 class="pc-title">NSW Delivery Zone Explorer</h3>
+      <span class="pc-num">08 · Geo Data Tool</span>
+      <h3 class="pc-title">Geospatial Zone Mapper</h3>
       <p class="pc-desc">An interactive map that loads the shared coverage workbook and draws each delivery zone over official ABS suburb boundaries. Each area is coloured by rate class (concentrated, mixed, rural), and you can search by suburb, postcode or cluster. Built-in data checks flag any area the workbook doesn't cover.</p>
       <div class="ptags">
         <span class="ptag">JavaScript</span>
@@ -940,24 +1083,10 @@ footer{
       <span class="case-more">Details &amp; live page →</span>
     </div>
 
-    <div class="pc case reveal" data-project="m10">
-      <div class="case-status"><span class="sdot s-live"></span> Live page</div>
-      <span class="pc-num">10 · Sales Tool</span>
-      <h3 class="pc-title">OneQuote: Warehousing &amp; Delivery Quotes</h3>
-      <p class="pc-desc">A quote builder for clients and sales staff. Choose service sectors, enter quantities once, and see the estimate update live with GST. The finished quote can be copied or saved as a PDF.</p>
-      <div class="ptags">
-        <span class="ptag">JavaScript</span>
-        <span class="ptag">Pricing Logic</span>
-        <span class="ptag">Print / PDF</span>
-        <span class="ptag">GitHub Pages</span>
-      </div>
-      <span class="case-more">Details &amp; live page →</span>
-    </div>
-
     <div class="pc case reveal" data-project="m11">
       <div class="case-status"><span class="sdot s-live"></span> Live page</div>
-      <span class="pc-num">11 · Training Tool</span>
-      <h3 class="pc-title">Australian Suburb Pronunciation Library</h3>
+      <span class="pc-num">09 · Training Tool</span>
+      <h3 class="pc-title">Speech-Assisted Pronunciation Trainer</h3>
       <p class="pc-desc">Helps offshore office staff say Australian suburbs and names correctly on client calls. Search by suburb or postcode, play at normal or slow speed, and practise in a quiz mode. Each guide shows whether it has been checked against a source.</p>
       <div class="ptags">
         <span class="ptag">JavaScript</span>
@@ -966,6 +1095,50 @@ footer{
         <span class="ptag">GitHub Pages</span>
       </div>
       <span class="case-more">Details &amp; live page →</span>
+    </div>
+    <div class="pc case reveal" data-project="m10">
+      <div class="case-status"><span class="sdot s-live"></span> Live page</div>
+      <div class="tour-top"><div class="tour" data-tour="oq" style="--ar:894/746"><div class="tour-frame"><img src="assets/img/oq-common.webp" alt="OneQuote core: service sectors and live quote summary" loading="lazy" data-hl="3,8.5,92,28" class="on"><img src="assets/img/oq-cedora.webp" alt="OneQuote for Cedora: VIC and interstate deliveries" loading="lazy" data-hl="3,38.5,57,30"><img src="assets/img/oq-troya.webp" alt="OneQuote for Troya: per-delivery postcode, cartons, CBM and access" loading="lazy" data-hl="3,54,57,42"><img src="assets/img/oq-calibre.webp" alt="OneQuote for Calibre: freight priced instantly from postcode and CBM" loading="lazy" data-hl="21,33,58,29"><i class="tour-hl"></i></div><div class="tour-tabs"><button type="button" class="on">Core</button><button type="button">Cedora</button><button type="button">Troya</button><button type="button">Calibre</button></div></div></div>
+      <span class="pc-num">10 · Pricing Engine</span>
+      <h3 class="pc-title">OneQuote: Self-Serve Pricing Engine</h3>
+      <p class="pc-desc">A quote builder for clients and sales staff. Choose service sectors, enter quantities once, and see the estimate update live with GST. The finished quote can be copied or saved as a PDF.</p>
+      <div class="case-metrics">
+        <div><b>4</b><span>builds: core + 3 clients</span></div>
+        <div><b>Live</b><span>GST totals</span></div>
+      </div>
+      <div class="ptags">
+        <span class="ptag">JavaScript</span>
+        <span class="ptag">Pricing Logic</span>
+        <span class="ptag">Print / PDF</span>
+        <span class="ptag">GitHub Pages</span>
+      </div>
+      <span class="case-more">Read case study →</span>
+    </div>
+
+
+    <div class="pc case reveal" data-project="m12">
+      <div class="case-status"><span class="sdot s-pilot"></span> In development</div>
+      <div class="tour-top"><div class="tour"><div class="tour-frame"><img class="on" src="assets/img/care-board.webp" alt="CARE pipeline board" loading="lazy"><i class="tour-hl" style="left:39.8%;top:20.5%;width:58.6%;height:76%"></i></div></div></div>
+      <div class="case-body">
+          <span class="pc-num">11 · Sales &amp; Client Care</span>
+          <h3 class="pc-title">CARE: Customer Acquisition &amp; Retention Engine</h3>
+          <p class="pc-desc">One workspace for both ends of the client relationship. On the acquisition side, raw leads move through MQL and SQL to conversion, with bulk CSV and Excel imports that flag duplicate and invalid rows before saving. On the retention side, the team runs post-sales check-ins on each client's delivery experience. A pipeline board, a "Needs action" view for anything without an owner or next step, and a personal My Work list keep it moving.</p>
+          <div class="case-metrics">
+            <div><b>600+</b><span>companies tracked</span></div>
+            <div><b>7</b><span>pipeline stages</span></div>
+            <div><b>45</b><span>commits in 3 days</span></div>
+          </div>
+          <div class="ptags">
+            <span class="ptag">Cloudflare Workers</span>
+            <span class="ptag">Google OAuth</span>
+            <span class="ptag">Encrypted Sessions</span>
+            <span class="ptag">Google Sheets API</span>
+            <span class="ptag">Gmail API</span>
+            <span class="ptag">SheetJS Import</span>
+            <span class="ptag">Claude Code + Codex</span>
+          </div>
+          <span class="case-more">Read case study →</span>
+      </div>
     </div>
 
   </div>
@@ -1131,10 +1304,11 @@ footer{
 <section id="demos">
   <p class="eyebrow">// Try Them Live</p>
   <h2 class="sec-title">Live Demos</h2>
-  <p class="sec-sub">Real, deployed tools — click through and use them yourself.</p>
-  <div class="proj-grid">
+  <p class="sec-sub">Real, deployed tools. Click through and use them yourself.</p>
+  <div class="demo-acc">
 
-    <div class="demo-card reveal">
+    <div class="demo-card reveal" tabindex="0">
+      <img class="demo-shot" src="assets/img/demo-humanizer-ai.webp" alt="" loading="lazy">
       <div class="demo-status">
         <div class="dot dg"></div> Live
       </div>
@@ -1145,13 +1319,15 @@ footer{
         <span class="ptag">Render</span>
         <span class="ptag">Prompt Engineering</span>
       </div>
+      <p class="demo-wake">◷ Free hosting · may take about a minute to wake up</p>
       <div class="demo-actions">
         <a href="https://humanizer-ai-3iz4.onrender.com/" target="_blank" class="btn-sec">Live Demo →</a>
         <a href="https://github.com/priyanshbuilds/humanizer-ai" target="_blank" class="btn-sec">Code</a>
       </div>
     </div>
 
-    <div class="demo-card reveal">
+    <div class="demo-card reveal" tabindex="0">
+      <img class="demo-shot" src="assets/img/demo-prompt-engine-compiler.webp" alt="" loading="lazy">
       <div class="demo-status">
         <div class="dot dg"></div> Live
       </div>
@@ -1162,13 +1338,15 @@ footer{
         <span class="ptag">Render</span>
         <span class="ptag">Prompt Engineering</span>
       </div>
+      <p class="demo-wake">◷ Free hosting · may take about a minute to wake up</p>
       <div class="demo-actions">
         <a href="https://prompt-engine-compiler.onrender.com" target="_blank" class="btn-sec">Live Demo →</a>
         <a href="https://github.com/priyanshbuilds/prompt-engine-compiler" target="_blank" class="btn-sec">Code</a>
       </div>
     </div>
 
-    <div class="demo-card reveal">
+    <div class="demo-card reveal" tabindex="0">
+      <img class="demo-shot" src="assets/img/demo-clearhead.webp" alt="" loading="lazy">
       <div class="demo-status">
         <div class="dot dg"></div> Live
       </div>
@@ -1186,7 +1364,8 @@ footer{
       </div>
     </div>
 
-    <div class="demo-card reveal">
+    <div class="demo-card reveal" tabindex="0">
+      <img class="demo-shot" src="assets/img/demo-clipcraft.webp" alt="" loading="lazy">
       <div class="demo-status">
         <div class="dot dg"></div> Live
       </div>
@@ -1217,8 +1396,8 @@ footer{
 
     <div class="pc reveal" data-project="1">
       <span class="pc-num">01 · Automation</span>
-      <h3 class="pc-title">Privacy-First AI Automation Stack</h3>
-      <p class="pc-desc">Migrated cloud-based workflows to a fully self-hosted n8n Docker environment running on WSL2/Ubuntu. Integrated Ollama for local LLM inference and OpenClaw for agentic task execution — zero data leaves the machine.</p>
+      <h3 class="pc-title">Self-Hosted AI Automation Stack (n8n)</h3>
+      <p class="pc-desc">Migrated cloud-based workflows to a fully self-hosted n8n Docker environment running on WSL2/Ubuntu. Integrated Ollama for local LLM inference and OpenClaw for agentic task execution, so zero data leaves the machine.</p>
       <div class="ptags">
         <span class="ptag">n8n Docker</span>
         <span class="ptag">Ollama</span>
@@ -1229,7 +1408,7 @@ footer{
 
     <div class="pc reveal" data-project="2">
       <span class="pc-num">02 · Agentic AI</span>
-      <h3 class="pc-title">AI Tool Suite on Neuron Workflows</h3>
+      <h3 class="pc-title">No-Code Agent Suite (Neuron Workflows)</h3>
       <p class="pc-desc">Built four production agentic tools entirely within the Neuron Workflows platform: a Question Paper Generator, Document Summarizer, Trading Strategy Planner, and a MQL5/PineScript Code Generator.</p>
       <div class="ptags">
         <span class="ptag">Neuron Workflows</span>
@@ -1241,7 +1420,7 @@ footer{
 
     <div class="pc reveal" data-project="3">
       <span class="pc-num">03 · Algo Trading</span>
-      <h3 class="pc-title">XAUUSD London-NY Gold Scalper</h3>
+      <h3 class="pc-title">Session-Based Scalping Algorithm (Forex / Commodities)</h3>
       <p class="pc-desc">Developed and debugged a Pine Script v6 algorithmic scalping strategy for the 1-minute XAUUSD chart targeting the London-NY session overlap. Features session filters, pullback logic, and a debug arrow system.</p>
       <div class="ptags">
         <span class="ptag">Pine Script v6</span>
@@ -1267,7 +1446,7 @@ footer{
 
     <div class="pc reveal" data-project="5">
       <span class="pc-num">05 · Web / SaaS</span>
-      <h3 class="pc-title">SaaS Prototypes - AI Dev Stack</h3>
+      <h3 class="pc-title">AI SaaS Prototypes (Full-Stack MVPs)</h3>
       <p class="pc-desc">Shipped multiple SaaS-style web applications using AI-native development platforms, from concept to deployed prototype, bypassing traditional scaffolding. Backends connected to Supabase + PostgreSQL.</p>
       <div class="ptags">
         <span class="ptag">Lovable</span>
@@ -1292,7 +1471,7 @@ footer{
 
     <div class="pc reveal" data-project="7">
       <span class="pc-num">07 · Backend</span>
-      <h3 class="pc-title">Supabase + PostgreSQL App Backends</h3>
+      <h3 class="pc-title">Postgres Backend Templates (Supabase, RLS)</h3>
       <p class="pc-desc">Designed and deployed cloud database backends for AI web apps; including schema design, auth flows, row-level security (RLS), real-time subscriptions, and REST API endpoints via Google Cloud.</p>
       <div class="ptags">
         <span class="ptag">Supabase</span>
@@ -1306,7 +1485,7 @@ footer{
 
     <div class="pc reveal" data-project="9">
       <span class="pc-num">08 · Autonomous Agent</span>
-      <h3 class="pc-title">YT-Bot-For-Short: Self-Running YouTube Channel</h3>
+      <h3 class="pc-title">Self-Learning YouTube Shorts Bot</h3>
       <p class="pc-desc">A self-hosted pipeline that picks a topic, checks it against competitor data, builds an animated explainer Short, publishes it three times a day, then reads its own analytics each week and rewrites its own playbook. Runs on the Claude Code CLI with no human in the loop.</p>
       <div class="ptags">
         <span class="ptag">Claude Code (headless)</span>
@@ -1318,7 +1497,7 @@ footer{
 
     <div class="pc reveal" data-project="10">
       <span class="pc-num">09 · Open Source · Computer Vision</span>
-      <h3 class="pc-title">FaceForge AI</h3>
+      <h3 class="pc-title">FaceForge AI: Real-Time Face Swap (GPU, ONNX)</h3>
       <p class="pc-desc">An open-source desktop app that swaps a face onto live webcam or video from a single reference photo. A six-stage pipeline (RetinaFace detection, ArcFace embeddings, InSwapper on the GPU, GFPGAN/GPEN restoration) runs on ONNX Runtime across AMD, NVIDIA, Apple Silicon and CPU, at 45–60 FPS on an AMD Radeon.</p>
       <div class="ptags">
         <span class="ptag">Python</span>
@@ -1331,7 +1510,7 @@ footer{
 
     <div class="pc reveal" data-project="11">
       <span class="pc-num">10 · Developer Resource</span>
-      <h3 class="pc-title">Free APIs: LLM Free-Tier Directory</h3>
+      <h3 class="pc-title">LLM Free-Tier API Directory</h3>
       <p class="pc-desc">A curated directory of LLM APIs with permanent free tiers for text inference. Most work with the OpenAI SDK, and each entry links straight to the provider's API-key page, with personal top picks.</p>
       <div class="ptags">
         <span class="ptag">Curation</span>
@@ -1386,7 +1565,7 @@ footer{
 
   <div class="prior-cta-row">
     <button id="prior-exp-toggle" class="prior-toggle" aria-expanded="false">
-      <span>Show Prior Experience — Operations &amp; Education (7+ yrs)</span>
+      <span>Show Prior Experience: Operations &amp; Education (7+ yrs)</span>
       <span class="prior-toggle-arrow">▾</span>
     </button>
     <a href="assets/Priyansh_CV_Ops.pdf" download class="ops-cv-link">Download my Ops CV here →</a>
@@ -1575,58 +1754,206 @@ footer{
 </div>
 
 <script>
-/* ── NEURAL NETWORK CANVAS ── */
-const cv=document.getElementById('hero-canvas');
-const cx=cv.getContext('2d');
-let W,H,nodes=[];
-
-function resize(){
-  W=cv.width=cv.offsetWidth;
-  H=cv.height=cv.offsetHeight;
-}
-
-function makeNodes(){
-  nodes=[];
-  const n=Math.floor((W*H)/13000);
-  for(let i=0;i<n;i++){
-    nodes.push({
-      x:Math.random()*W,y:Math.random()*H,
-      vx:(Math.random()-0.5)*0.38,vy:(Math.random()-0.5)*0.38,
-      r:Math.random()*1.8+0.8
+/* ── ASCII HERO: real MMS screens, redrawn in characters (click to switch) ── */
+(function(){
+  const cv=document.getElementById('hero-canvas');
+  const hero=document.getElementById('hero');
+  if(!cv||!hero) return;
+  const cx=cv.getContext('2d');
+  const still=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const SCREENS=[
+    {name:'adam --calls', g:["0000000000000000000000000000000000000000000000000000000000000000", "0457777752454222322222222211111111111111111111111111123433234310", "0243434433434443443433443431111111111111111111111111111111111110", "0589957111111111111111111111111111111111111111111111111111334310", "0799966333232211111111111111111111111111111111111111111113675510", "0243443444444311111111111111111111111111111111111111111111111110", "0147766639521567611494211111111111111111111111111455545555554520", "0111111111111111111111111111111111111111111111111111111111111110", "0115555554555453111111111110000000000000000000000001363344244110", "0123111111121111111222111100000331000001331000012323311111121110", "0136443114344332124364111111112562111113752111125644421111123110", "0125554112245551134241222211111242111111312221124411222221135210", "0124443211466631144411444322211144311111113431124311333331133110", "0135444400456510145511334444300145520000001452024200100000010010", "0124444300478630144411444443343144445200001442024410343441031010", "0124333300355530133310333333332044444200001341013310232331031010", "0136565510344510155521555455455166663000002563025521554100053010", "0113332310466620122310222322222134331000001331013310000000021010", "0124444410477610144420343433333134541000001442024410100000032010", "0000000000000000000000000000000000000000000000000000000000000000"]},
+    {name:'transport-platform --dashboard', g:["0000000000000000000000000000000000000000000000000000000000000000", "0898894222346565566542222234331333122111223344444555556555555550", "0656643334369999997442121111111111111111222333444455555555544440", "0877873233248999997465555553111111111111222233344445555555444440", "0667621124223332222226952233332111673223333333399555666555458740", "0666641111224942000006962388331000684247333111199446643211127640", "0656531111224953333320122599333330002257333331111346733333311130", "0554311111223555545443332355554443332234444443333334555555533330", "0651111112223686874222222222222222222122222222222222222222222220", "0331111111223777775200000000000100000000000000111000000000001020", "0111111111224555453433314444332444443200000000000000000000000020", "0111111111224553222335412343234553332211111111111111111111111120", "0111111111223675111125644211236431111200000000000000000000000020", "0111111111222455332111343111113111111100000000000000000000000020", "0111111111223555554444444443333333333333333333333333333333333320", "0111111111223667332222222222222222222222222222225642222266522120", "0111111111223666321111111111111111111111111111013666531236311120", "0111111111223333111111123211111111111111112333211334211332111120", "0766563122224675444311126534443111111111113665211364111564410020", "0000000000000000000000000000000000000000000000000000000000000000"]},
+    {name:'leads --raw 17,788', g:["0000000000000000000000000000000000000000000000000000000000000000", "0445545442111111111111111111111112211444101454534455311003444550", "0566666653000000000000000000000001000566100566526666410004666660", "0456666556300000000000000000000000000565000564014455200004666660", "0444333333333320000000000000000000000455100454215455310014444550", "0566665422322320000000000000000000000566100565126666455556666660", "0556665554000000000000000000000000000555000564015666332335666660", "0545332000000000000000000000000001000445100453115555310004445550", "0466664332000000000000000000000001000566100665226666310004666660", "0466666666510000000000000000000000000466000575216666400004666660", "0445554334100000000000000000000001000455100553115555310004545550", "0466662000000000000000000000000001000455100565214455210004666660", "0466663233310000000000000000000000000466000663016676300004666660", "0555555343420000000000000000000001000555100553026566310004545550", "0466665100000000000000000000000001000455100565115555333334665660", "0456531000000000000000000000000000000465000565116666422225666660", "0556322221000000000000000000000001000566101566325555310004656650", "0345555554100000000000000000000000000445100455211111100003555660", "0566666444000000000000000000000000000565000566212222100004666660", "0000000000000000000000000000000000000000000000000000000000000000"]}
+  ];
+  const RAMP=' .:-=+*#%@';
+  const GC=SCREENS[0].g[0].length, GR=SCREENS[0].g.length;
+  let W=0,H=0,cw=8,ch=16,ox=0,oy=0,bw=0,bh=0,alpha=1,wide=true;
+  let cur=0,nxt=1,scan=-1,lastSwap=0,t=0,last=0,visible=true,mx=-999,my=-999;
+  const noise=new Float32Array(GC*GR).map(()=>Math.random());
+  function resize(){
+    const dpr=Math.min(window.devicePixelRatio||1,2);
+    W=cv.offsetWidth;H=cv.offsetHeight;
+    cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0);
+    let textRight=0;const hr=cv.getBoundingClientRect();
+    document.querySelectorAll('.hero-wrap *').forEach(el=>{
+      const rg=document.createRange();rg.selectNodeContents(el);const rr=rg.getBoundingClientRect();
+      if(rr.width) textRight=Math.max(textRight,rr.right-hr.left);
     });
+    const room=W-textRight-70;
+    wide=room>=380;
+    const area=wide?Math.min(room-20,760):Math.min(W*0.94,560);
+    cw=area/(GC+2);ch=cw*2;
+    cx.font=(cw/0.6)+"px 'JetBrains Mono', monospace";cx.textBaseline='top';
+    const real=cx.measureText('M').width; if(real>0){const k=cw/real;cx.font=(cw/0.6*k)+"px 'JetBrains Mono', monospace";}
+    bw=cw*(GC+2);bh=ch*(GR+3);
+    ox=wide?textRight+Math.max(30,(room-bw)/2+30):(W-bw)/2;
+    oy=wide?Math.max(80,(H-bh)/2):H-bh-24;
+    alpha=wide?1:(W<760?0:0.14);
+    hero.style.cursor='';
   }
-}
-
-function frame(){
-  cx.clearRect(0,0,W,H);
-  for(let i=0;i<nodes.length;i++){
-    for(let j=i+1;j<nodes.length;j++){
-      const dx=nodes[i].x-nodes[j].x,dy=nodes[i].y-nodes[j].y;
-      const d=Math.sqrt(dx*dx+dy*dy);
-      if(d<130){
-        cx.beginPath();
-        cx.moveTo(nodes[i].x,nodes[i].y);
-        cx.lineTo(nodes[j].x,nodes[j].y);
-        cx.strokeStyle=`rgba(0,255,136,${0.11*(1-d/130)})`;
-        cx.lineWidth=0.5;
-        cx.stroke();
+  const level=(si,x,y)=>SCREENS[si].g[y].charCodeAt(x)-48;
+  function draw(){
+    cx.clearRect(0,0,W,H);cx.globalAlpha=alpha;
+    const bands=[[],[],[],[]];
+    for(let y=0;y<GR;y++){
+      const rb=[[],[],[],[]];const useNext=scan>=0&&y<scan;const onScan=scan>=0&&Math.abs(y-scan)<1;
+      for(let x=0;x<GC;x++){
+        let v=level(useNext?nxt:cur,x,y);const n=noise[y*GC+x];
+        if(!still&&v>0&&n>0.985) v=Math.max(0,Math.min(9,v+((t*7+n*50|0)%3)-1));
+        const dx=x-mx,dy=(y-my)*2,d2=dx*dx+dy*dy; if(d2<36) v=Math.min(9,v+Math.round(4*(1-d2/36)));
+        const c=onScan?(v>0?RAMP[Math.max(v,5)]:'_'):RAMP[v];
+        const L=onScan?3:(v<=3?0:v<=6?1:2);
+        for(let k=0;k<4;k++) rb[k].push(k===L?c:' ');
       }
+      for(let k=0;k<4;k++) bands[k][y]=rb[k].join('');
     }
+    const cols=['rgba(0,255,136,0.34)','rgba(0,255,136,0.68)','rgba(0,255,136,1)','#eafff4'];
+    const x0=ox+cw,y0=oy+ch*2;
+    cx.shadowColor='rgba(0,255,136,0.55)';
+    for(let k=0;k<4;k++){cx.fillStyle=cols[k];cx.shadowBlur=k>=2?6:0;for(let y=0;y<GR;y++) cx.fillText(bands[k][y],x0,y0+y*ch);}
+    cx.shadowBlur=0;
+    cx.strokeStyle='rgba(0,255,136,0.55)';cx.lineWidth=1;
+    cx.strokeRect(ox+cw*0.5,oy+ch*1.5,cw*(GC+1),ch*(GR+1));
+    cx.fillStyle='rgba(0,255,136,0.95)';
+    const sc=SCREENS[scan>=0?nxt:cur];
+    cx.fillText('~/mms $ render '+sc.name,ox+cw*0.5,oy);
+    // screen dots: which screen is showing (click the window to switch)
+    const active=scan>=0?nxt:cur;
+    for(let i=0;i<SCREENS.length;i++){
+      cx.beginPath();cx.arc(ox+bw-cw*(SCREENS.length-i)*2,oy+ch*0.45,cw*0.38,0,Math.PI*2);
+      cx.fillStyle=i===active?'#00ff88':'rgba(0,255,136,0.25)';cx.fill();
+    }
+    cx.globalAlpha=1;
   }
-  for(const n of nodes){
-    cx.beginPath();
-    cx.arc(n.x,n.y,n.r,0,Math.PI*2);
-    cx.fillStyle='rgba(0,255,136,0.5)';
-    cx.fill();
-    n.x+=n.vx; n.y+=n.vy;
-    if(n.x<0||n.x>W)n.vx*=-1;
-    if(n.y<0||n.y>H)n.vy*=-1;
+  function next(){ if(scan>=0) return; scan=0;nxt=(cur+1)%SCREENS.length; if(still){cur=nxt;scan=-1;draw();} }
+  function loop(ts){
+    requestAnimationFrame(loop);
+    if(!visible||document.hidden) return;
+    if(ts-last<40) return; last=ts;t+=0.04;
+    if(scan<0&&ts-lastSwap>6000) next();
+    if(scan>=0){scan+=1.1;if(scan>GR){cur=nxt;scan=-1;lastSwap=ts;}}
+    draw();
   }
-  requestAnimationFrame(frame);
-}
+  const inBox=(x,y)=>wide&&x>=ox&&x<=ox+bw&&y>=oy-4&&y<=oy+bh;
+  hero.addEventListener('mousemove',e=>{
+    const r=cv.getBoundingClientRect();const px=e.clientX-r.left,py=e.clientY-r.top;
+    mx=(px-ox-cw)/cw;my=(py-oy-ch*2)/ch;
+    hero.style.cursor=inBox(px,py)&&!e.target.closest('a,button')?'pointer':'';
+    if(still) draw();
+  },{passive:true});
+  hero.addEventListener('mouseleave',()=>{mx=-999;my=-999;hero.style.cursor='';if(still)draw();});
+  hero.addEventListener('click',e=>{
+    if(e.target.closest('a,button,.hero-term')) return;
+    const r=cv.getBoundingClientRect();
+    if(inBox(e.clientX-r.left,e.clientY-r.top)){next();lastSwap=performance.now();}
+  });
+  new IntersectionObserver(es=>{visible=es[0].isIntersecting}).observe(hero);
+  window.addEventListener('resize',()=>{resize();draw();});
+  const start=()=>{resize();draw();lastSwap=performance.now();if(!still)requestAnimationFrame(loop);};
+  resize();draw();
+  if(document.fonts&&document.fonts.ready) document.fonts.ready.then(start); else start();
+})();
 
-window.addEventListener('resize',()=>{resize();makeNodes()});
-resize(); makeNodes(); frame();
+/* ── ADAM: exploded view (comes apart as it reaches the middle of the screen, or on hover) ── */
+(function(){
+  const stage=document.querySelector('.xv-stage');
+  if(!stage) return;
+  const card=stage.closest('.pc');
+  const rm=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const anchors=[...stage.querySelectorAll('.xv-anchor')], labels=[...stage.querySelectorAll('.xv-label')];
+  const svg=stage.querySelector('.xv-lines'), ov=stage.querySelector('.xv-overlay');
+  let cur=0,target=0,raf=null,hover=false;
+  function place(){
+    if(getComputedStyle(ov).display==='none') return;
+    const sr=stage.getBoundingClientRect();
+    const pts=anchors.map((a,i)=>{const r=a.getBoundingClientRect();return {i,x:r.left-sr.left,y:r.top-sr.top};});
+    const colX=Math.min(sr.width-240,Math.max(...pts.map(p=>p.x))+50);
+    const order=[...pts].sort((a,b)=>a.y-b.y);let prev=-1e9;const pos=[];
+    order.forEach(p=>{const h=labels[p.i].offsetHeight||44;const y=Math.max(p.y-h/2,prev+8);prev=y+h;pos[p.i]={y,h};});
+    const over=prev-(sr.height-12); if(over>0) pos.forEach(q=>q.y-=over);
+    let L='';
+    pts.forEach(p=>{const q=pos[p.i];labels[p.i].style.transform=`translate(${colX}px,${q.y}px)`;
+      L+=`<line x1="${p.x}" y1="${p.y}" x2="${colX}" y2="${q.y+q.h/2}"/><circle cx="${p.x}" cy="${p.y}" r="3"/>`;});
+    svg.innerHTML=L;
+  }
+  function step(){
+    cur+=(target-cur)*0.09;
+    if(Math.abs(target-cur)<0.001){cur=target;raf=null;} else raf=requestAnimationFrame(step);
+    stage.style.setProperty('--e',cur.toFixed(4));place();
+  }
+  function measure(){
+    if(rm){stage.style.setProperty('--e','1');place();return;}
+    const r=stage.getBoundingClientRect(),vh=window.innerHeight;
+    const vis=Math.max(0,Math.min(r.bottom,vh)-Math.max(r.top,0))/Math.min(r.height,vh);
+    const e=Math.max(0,Math.min(1,(vis-0.25)/0.35));
+    target=hover?1:e*e*(3-2*e);
+    if(!raf) raf=requestAnimationFrame(step);
+  }
+  card.addEventListener('mouseenter',()=>{hover=true;measure();});
+  card.addEventListener('mouseleave',()=>{hover=false;measure();});
+  window.addEventListener('scroll',measure,{passive:true});
+  window.addEventListener('resize',()=>{measure();place();});
+  measure();
+})();
+
+/* ── SCREEN TOURS (Driver platform, OneQuote) ── */
+document.querySelectorAll('[data-tour]').forEach(tour=>{
+  const imgs=[...tour.querySelectorAll('.tour-frame img')], tabs=[...tour.querySelectorAll('.tour-tabs button')];
+  const hl=tour.querySelector('.tour-hl');
+  const rm=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let i=0,timer=null,seen=false;
+  function show(n){
+    i=n;imgs.forEach((im,k)=>{im.classList.toggle('on',k===n);if(k===n){im.style.animation='none';void im.offsetWidth;im.style.animation='';}});
+    tabs.forEach((b,k)=>{b.classList.toggle('on',k===n);if(k===n){b.style.animation='none';void b.offsetWidth;b.style.animation='';}});
+    const [x,y,w,h]=(imgs[n].dataset.hl||'').split(',').map(Number);
+    if(hl&&w){hl.style.opacity='1';hl.style.left=x+'%';hl.style.top=y+'%';hl.style.width=w+'%';hl.style.height=h+'%';}
+  }
+  function play(){clearInterval(timer);if(!rm) timer=setInterval(()=>show((i+1)%imgs.length),4200);}
+  tabs.forEach((b,k)=>b.addEventListener('click',e=>{e.stopPropagation();show(k);play();}));
+  tour.addEventListener('click',e=>e.stopPropagation());
+  new IntersectionObserver(es=>{
+    if(es[0].isIntersecting){ if(!seen){seen=true;show(0);} play(); } else clearInterval(timer);
+  },{threshold:0.3}).observe(tour);
+});
+
+/* ── LEAD TABLES: before/after slider + LinkedIn switch ── */
+document.querySelectorAll('[data-ba]').forEach(fig=>{
+  const input=fig.querySelector('input');
+  const set=v=>fig.style.setProperty('--p',v+'%');
+  input.addEventListener('input',()=>set(input.value));
+  ['click','pointerdown','mousedown','touchstart'].forEach(ev=>fig.addEventListener(ev,e=>e.stopPropagation(),{passive:true}));
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const io=new IntersectionObserver(es=>{
+    if(!es[0].isIntersecting) return; io.disconnect();
+    const seq=[[50,0],[28,600],[72,1300],[50,1900]];let t0=null;
+    function anim(ts){ if(!t0)t0=ts;const el=ts-t0;
+      for(let k=1;k<seq.length;k++){ if(el<=seq[k][1]){const [a,ta]=seq[k-1],[b,tb]=seq[k];const q=(el-ta)/(tb-ta);const v=a+(b-a)*(q*q*(3-2*q));set(v);input.value=v;requestAnimationFrame(anim);return;} }
+      set(50);input.value=50; }
+    requestAnimationFrame(anim);
+  },{threshold:0.6});
+  io.observe(fig);
+});
+document.querySelectorAll('.lt-switch').forEach(sw=>{
+  const card=sw.closest('.pc');
+  sw.querySelectorAll('button').forEach(b=>b.addEventListener('click',e=>{
+    e.stopPropagation();
+    sw.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));
+    card.querySelectorAll('.lt-panel').forEach(p=>p.hidden=p.dataset.panel!==b.dataset.lt);
+  }));
+});
+document.querySelectorAll('.lt-panel').forEach(p=>p.addEventListener('click',e=>e.stopPropagation()));
+// on phones keep company, email and postcode only (drop the hidden columns so the rest line up)
+if(window.innerWidth<=760){document.querySelectorAll('.lt col.c-ph,.lt col.c-web,.lt col.c-loc,.lt col.c-st,.lt-li col.l-sz,.lt-li col.l-ti').forEach(c=>c.remove());}
+
+/* ── LIVE DEMOS ACCORDION ── */
+(function(){
+  const acc=document.querySelector('.demo-acc'); if(!acc) return;
+  const cards=[...acc.querySelectorAll('.demo-card')];
+  const open=c=>cards.forEach(x=>x.classList.toggle('is-open',x===c));
+  open(cards[0]);
+  cards.forEach(c=>{c.addEventListener('mouseenter',()=>open(c));c.addEventListener('focusin',()=>open(c));c.addEventListener('click',()=>open(c));});
+})();
 
 /* ── TYPEWRITER ── */
 const phrases=[
@@ -1693,7 +2020,7 @@ window.addEventListener('scroll',()=>{
 const projectDetails = {
   m1: {
     detail: "MMS needed one system for recruiting drivers and managing transport partners, a job previously spread across forms, spreadsheets and inboxes. I built it as a React app on a Supabase (PostgreSQL) backend, deployed on Cloudflare. Candidates apply through a public Form 1. Duplicates are handled, and a private Form 2 adds detail and evidence uploads to the same record. Staff work through screening, interview, onboarding and training stages, each with stage history and checklist readiness. HR, Operations and Partner Relationship Manager dashboards each show that role's queues, tasks, notifications and urgent flags. Operations can plan a job, check eligibility, and send it to a pool of matching partners, where the first acceptance wins. Engineering work included CSV/XLSX bulk import with a preview (up to 500 records), ten-section profile pages, blacklisting with privacy and retention rules, a seven-day trash with scheduled purges, database migrations, and a fix for private photos breaking under the browser's security policy (CSP) by serving them as authenticated blob URLs. The recruitment workflow is mapped as 118 actions, and 55 of 55 tests passed before the latest deploy. Live SMS and Google Calendar sync are the next integrations.",
-    tags: ["React", "Supabase", "PostgreSQL", "Row-Level Security", "Cloudflare Workers", "Role-Based Dashboards", "Bulk Import", "Database Migrations", "CSP / Blob URLs", "Automated Tests"]
+    tags: ["React 19", "TypeScript", "Vite", "Tailwind CSS 4", "Supabase", "PostgreSQL", "Row-Level Security (47 policies)", "52 Database Migrations", "8 Edge Functions (Deno)", "Twilio SMS", "Gmail OAuth", "Google Calendar OAuth", "Tesseract.js OCR", "pdf.js CV Prefill", "PapaParse / Excel Import", "Cloudflare Workers", "Role-Based Dashboards", "CSP / Blob URLs", "Automated Tests", "Claude Code + Codex"]
   },
   m2: {
     detail: "ADAM is the AI persona behind MMS's front desk. On the phone side I designed the receptionist's behaviour: what to collect, escalation rules, and when to transfer to a manager. I compared Retell and ElevenLabs as voice platforms and designed the architecture (Supabase call records, notifications, follow-ups, an outbound-calling scheduler), then built the call dashboard. For email, a subject-based auto-reply grew into an LLM responder on GPT event triggers. It is grounded in a master reference for tone and structure, plus service-coverage knowledge by service type and city. It replies only to seven approved scenarios, and anything else goes to a human. An inbox organiser (MIIM) labels client email automatically. It started as a pilot on one mailbox, behind safety gates, before rolling out to leadership. For quality, I wrote a 50-point scorecard across five categories for reviewing call recordings, aimed at improving the service rather than appraising staff.",
@@ -1702,6 +2029,10 @@ const projectDetails = {
   m3: {
     detail: "A content pipeline that turns a topic bank into published LinkedIn posts with a person approving each one. Groq does fast topic research into a Notion Kanban board. Gemini drafts with system instructions tuned against the company's Marketing Bible and with separate prompts for each angle (positioning and differentiation, thought leadership). Each draft goes to a Telegram bot whose buttons approve it, ask for a revision, or publish it. Zapier runs the drafting and revision loop and the LinkedIn publisher. The whole flow is documented as an SOP and was tested end to end. I then cloned and adapted it into a personal-brand engine for the company director, with its own voice guide, opinions and content calendar.",
     tags: ["Groq", "Gemini", "Claude Projects", "Notion API", "Zapier", "Telegram Bot", "LinkedIn", "Prompt Engineering", "Human-in-the-Loop"]
+  },
+  m12: {
+    detail: "CARE (Customer Acquisition & Retention Engine) covers both ends of the client relationship and is still being built. Acquisition: raw leads move through MQL and SQL stages to conversion, and bulk CSV or Excel imports preview accepted, duplicate and invalid rows before anything is saved. Retention: the team runs post-sales check-ins with existing clients about their delivery experience. Every company sits on a seven-stage pipeline board (quote requested, awaiting decision, won, declined, past client, discontinued, blacklisted). A table view shows stage, owner, next action and due date, a 'Needs action' view surfaces companies with no owner or no next step, and My Work gives each person their week. Staff sign in with their company Google account. It runs as a Cloudflare Worker that serves the app and its API, with encrypted session cookies, Google Sheets as the shared data store and Gmail for sending, and every push to main deploys automatically. Built with Claude Code and Codex working in the same repo.",
+    tags: ["Cloudflare Workers", "Google OAuth (OpenID Connect)", "Encrypted Session Cookies (Web Crypto)", "Google Sheets API", "Gmail API", "SheetJS CSV/XLSX Import", "Duplicate Detection", "Vanilla JavaScript", "Git Push-to-Deploy", "Claude Code + Codex"]
   },
   m4: {
     detail: "A Python research service with its own daily scheduler. It scans Australian logistics news, channels and topics through Google APIs and Tavily. Findings go to a Telegram bot and into Notion, and a Zapier 'Master Drafter' turns them into draft posts for the company page using the same angle prompts as the content engine. All the code is on GitHub and deploys to Render from Git.",
@@ -1732,7 +2063,7 @@ const projectDetails = {
   m10: {
     detail: "OneQuote turns MMS's warehousing and delivery rates into a self-serve estimator. You pick the service sectors, add a client reference if you like, and include extra services. Quantities are entered once, and the summary updates live with subtotal, 10% GST and total. Quotes can be copied as a summary, printed or saved as a PDF, and reset. Storage is shown as recurring and other services by quantity, with the payment terms printed on the quote.",
     tags: ["JavaScript", "Pricing Logic", "Live Calculation", "Print / PDF", "GitHub Pages"],
-    link: "https://priyanshbuilds.github.io/OneQuote/"
+    request: "OneQuote"
   },
   m11: {
     detail: "Built for the offshore office team who call Australian clients and drivers every day. Staff can search Australian suburbs and localities by name or postcode, play each one at normal or 70% speed, and look up given names used in Australia in several languages. A practice mode has you say the name aloud, then reveal the answer. Each guide is labelled as draft, provisional or verified against a source, and the page reminds staff to follow how a person says their own name. It sits alongside the Australian English and client-communication training I put together for the same team.",
@@ -1805,7 +2136,7 @@ if (priorToggle && priorTimeline) {
     priorToggle.setAttribute('aria-expanded', isExpanded);
     priorToggle.querySelector('span').textContent = isExpanded
       ? 'Hide Prior Experience'
-      : 'Show Prior Experience — Operations & Education (7+ yrs)';
+      : 'Show Prior Experience: Operations & Education (7+ yrs)';
     gtag('event', 'prior_experience_toggle', { state: isExpanded ? 'expanded' : 'collapsed' });
   });
 }
@@ -1819,6 +2150,12 @@ const mTitle = document.getElementById('modal-title');
 const mDesc = document.getElementById('modal-desc');
 const mTags = document.getElementById('modal-tags');
 
+function requestHref(name) {
+  const subject = encodeURIComponent(name + ' access request');
+  const body = encodeURIComponent('Hi Priyansh,\n\nI saw ' + name + ' on your portfolio and would like access to try it.\n\nName:\nCompany:\nWhat I would like to use it for:\n');
+  return 'mailto:jpriyansh1212@gmail.com?subject=' + subject + '&body=' + body;
+}
+
 pCards.forEach(card => {
   const d = projectDetails[card.getAttribute('data-project')];
   if (d && d.link) {
@@ -1831,6 +2168,17 @@ pCards.forEach(card => {
       gtag('event', 'live_page_click', { project_name: card.querySelector('.pc-title').textContent });
     });
     card.appendChild(a);
+  }
+  if (d && d.request) {
+    const r = document.createElement('a');
+    r.className = 'card-live';
+    r.href = requestHref(d.request);
+    r.textContent = 'Request Access ✉';
+    r.addEventListener('click', e => {
+      e.stopPropagation();
+      gtag('event', 'access_request_click', { project_name: d.request });
+    });
+    card.appendChild(r);
   }
   if (d && d.download) {
     const dl = document.createElement('a');
@@ -1859,7 +2207,8 @@ pCards.forEach(card => {
     }
 
     const mLink = document.getElementById('modal-link');
-    if (detail && detail.link) { mLink.href = detail.link; mLink.hidden = false; }
+    if (detail && detail.link) { mLink.href = detail.link; mLink.textContent = 'Open Live Page ↗'; mLink.target = '_blank'; mLink.hidden = false; }
+    else if (detail && detail.request) { mLink.href = requestHref(detail.request); mLink.textContent = 'Request Access ✉'; mLink.removeAttribute('target'); mLink.hidden = false; }
     else { mLink.hidden = true; }
     const mDl = document.getElementById('modal-dl');
     if (detail && detail.download) { mDl.href = detail.download; mDl.hidden = false; }
@@ -1954,7 +2303,7 @@ document.querySelectorAll('.nav-hire').forEach(btn => {
   });
 });
 
-// 7. EMAIL CLICKS (mailto links — nav, contact section, footer)
+// 7. EMAIL CLICKS (mailto links: nav, contact section, footer)
 document.querySelectorAll('a[href^="mailto:"]').forEach(link => {
   link.addEventListener('click', () => {
     gtag('event', 'email_click', { location: link.closest('section, nav, footer')?.id || link.closest('footer') ? 'footer' : 'unknown' });
