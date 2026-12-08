@@ -48,7 +48,7 @@
 html{scroll-behavior:smooth}
 body{
   background:var(--bg);
-  background-image:radial-gradient(rgba(0,255,136,0.035) 1px,transparent 1px);
+  background-image:radial-gradient(rgba(0,255,136,0.06) 1px,transparent 1px);
   background-size:28px 28px;
   color:var(--white);
   font-family:var(--fb);
@@ -825,9 +825,46 @@ footer{
   .demo-acc .demo-card::after{background:linear-gradient(180deg,rgba(15,24,32,0) 0,rgba(15,24,32,0.3) 150px,rgba(15,24,32,1) 240px)}
 }
 @media(prefers-reduced-motion:reduce){.demo-acc .demo-card,.demo-shot{transition:none}}
+
+/* ══ motion effects (second reel) ══ */
+/* overshoot: reveals settle with a small bounce; tags pop in one after another */
+.reveal{transform:translateY(28px) scale(0.985);transition:opacity 0.6s ease,transform 0.85s cubic-bezier(.34,1.56,.64,1)}
+.reveal.visible{transform:none}
+@keyframes popIn{0%{opacity:0;transform:scale(0.6)}70%{opacity:1;transform:scale(1.08)}100%{opacity:1;transform:scale(1)}}
+.reveal .ptag{opacity:0}
+.reveal.visible .ptag{animation:popIn 0.5s cubic-bezier(.34,1.56,.64,1) both;animation-delay:calc(var(--i,0) * 45ms + 200ms)}
+/* light sweep: a band of light glides across buttons and status pills */
+.nav-hire,.btn-pri{position:relative;overflow:hidden}
+.nav-hire::after,.btn-pri::after{content:'';position:absolute;top:-20%;bottom:-20%;left:0;width:38%;pointer-events:none;
+  background:linear-gradient(100deg,transparent 0%,rgba(255,255,255,0.0) 20%,rgba(190,255,225,0.55) 50%,rgba(255,255,255,0) 80%,transparent 100%);
+  transform:translateX(-160%) skewX(-18deg);animation:lightSweep 6s ease-in-out infinite}
+.btn-pri::after{animation-delay:1.2s}
+@keyframes lightSweep{0%,62%{transform:translateX(-160%) skewX(-18deg)}82%,100%{transform:translateX(360%) skewX(-18deg)}}
+/* line draw: timelines draw themselves as you scroll; ADAM leader lines draw on as the layers separate */
+.timeline::before{transform-origin:top;transform:scaleY(var(--tl,0));transition:transform 0.15s linear}
+.xv-lines line{stroke-dasharray:1 3;stroke-dashoffset:max(0, min(1, calc(1 - (var(--e) - 0.42) * 1.9)));opacity:1}
+/* kinetic type: headings decode from random characters */
+.sec-title.decoding{color:var(--neon);text-shadow:var(--neon-text)}
+@media(prefers-reduced-motion:reduce){
+  .reveal,.reveal.visible{transform:none;transition:opacity 0.3s}
+  .reveal .ptag,.reveal.visible .ptag{opacity:1;animation:none}
+  .nav-hire::after,.btn-pri::after{display:none}
+  .timeline::before{transform:none}
+}
+
+/* neon dot grid: sections let the body grid show through; a fixed layer lights the dots near the cursor */
+#work,#demos,#projects,#certifications{background:transparent}
+.grid-glow{position:fixed;inset:0;pointer-events:none;z-index:40;opacity:0;transition:opacity 0.4s ease;
+  background-image:radial-gradient(rgba(0,255,136,0.75) 1.3px,transparent 1.8px);background-size:28px 28px;
+  background-position:0 calc(var(--sy,0) * -1px);
+  -webkit-mask-image:radial-gradient(circle 170px at var(--mx,-999px) var(--my,-999px),#000 0%,rgba(0,0,0,0.35) 45%,transparent 100%);
+  mask-image:radial-gradient(circle 170px at var(--mx,-999px) var(--my,-999px),#000 0%,rgba(0,0,0,0.35) 45%,transparent 100%)}
+.grid-glow.on{opacity:1}
+@media(hover:none),(prefers-reduced-motion:reduce){.grid-glow{display:none}}
 </style>
 </head>
 <body>
+<div class="grid-glow" aria-hidden="true"></div>
 
 <!-- ── NAV ── -->
 <nav>
@@ -1769,7 +1806,8 @@ footer{
   const RAMP=' .:-=+*#%@';
   const GC=SCREENS[0].g[0].length, GR=SCREENS[0].g.length;
   let W=0,H=0,cw=8,ch=16,ox=0,oy=0,bw=0,bh=0,alpha=1,wide=true;
-  let cur=0,nxt=1,scan=-1,lastSwap=0,t=0,last=0,visible=true,mx=-999,my=-999;
+  let cur=0,nxt=1,scan=-1,lastSwap=0,t=0,last=0,visible=true,mx=-999,my=-999,gl=0,swapped=true;
+  const shifts=new Int8Array(64);
   const noise=new Float32Array(GC*GR).map(()=>Math.random());
   function resize(){
     const dpr=Math.min(window.devicePixelRatio||1,2);
@@ -1781,7 +1819,7 @@ footer{
       if(rr.width) textRight=Math.max(textRight,rr.right-hr.left);
     });
     const room=W-textRight-70;
-    wide=room>=380;
+    wide=room>=250;
     const area=wide?Math.min(room-20,760):Math.min(W*0.94,560);
     cw=area/(GC+2);ch=cw*2;
     cx.font=(cw/0.6)+"px 'JetBrains Mono', monospace";cx.textBaseline='top';
@@ -1789,7 +1827,7 @@ footer{
     bw=cw*(GC+2);bh=ch*(GR+3);
     ox=wide?textRight+Math.max(30,(room-bw)/2+30):(W-bw)/2;
     oy=wide?Math.max(80,(H-bh)/2):H-bh-24;
-    alpha=wide?1:(W<760?0:0.14);
+    alpha=wide?1:0;
     hero.style.cursor='';
   }
   const level=(si,x,y)=>SCREENS[si].g[y].charCodeAt(x)-48;
@@ -1797,9 +1835,11 @@ footer{
     cx.clearRect(0,0,W,H);cx.globalAlpha=alpha;
     const bands=[[],[],[],[]];
     for(let y=0;y<GR;y++){
-      const rb=[[],[],[],[]];const useNext=scan>=0&&y<scan;const onScan=scan>=0&&Math.abs(y-scan)<1;
+      const rb=[[],[],[],[]];const useNext=false;const onScan=false;const sh=gl>0?shifts[y%64]:0;
       for(let x=0;x<GC;x++){
-        let v=level(useNext?nxt:cur,x,y);const n=noise[y*GC+x];
+        const sx=Math.max(0,Math.min(GC-1,x-sh));
+        let v=level(cur,sx,y);const n=noise[y*GC+x];
+        if(gl>0&&sh!==0&&((x+y+(t*40|0))%7===0)) v=Math.min(9,v+3);
         if(!still&&v>0&&n>0.985) v=Math.max(0,Math.min(9,v+((t*7+n*50|0)%3)-1));
         const dx=x-mx,dy=(y-my)*2,d2=dx*dx+dy*dy; if(d2<36) v=Math.min(9,v+Math.round(4*(1-d2/36)));
         const c=onScan?(v>0?RAMP[Math.max(v,5)]:'_'):RAMP[v];
@@ -1813,26 +1853,37 @@ footer{
     cx.shadowColor='rgba(0,255,136,0.55)';
     for(let k=0;k<4;k++){cx.fillStyle=cols[k];cx.shadowBlur=k>=2?6:0;for(let y=0;y<GR;y++) cx.fillText(bands[k][y],x0,y0+y*ch);}
     cx.shadowBlur=0;
+    if(gl>0){ // chromatic split while glitching
+      const a=cx.globalAlpha;cx.globalAlpha=alpha*Math.min(1,gl*1.4)*0.55;
+      cx.fillStyle='#ff2b6a';for(let y=0;y<GR;y++) cx.fillText(bands[2][y]+'',x0+cw*0.45,y0+y*ch);
+      cx.fillStyle='#22e1ff';for(let y=0;y<GR;y++) cx.fillText(bands[1][y]+'',x0-cw*0.45,y0+y*ch);
+      cx.globalAlpha=a;
+    }
     cx.strokeStyle='rgba(0,255,136,0.55)';cx.lineWidth=1;
     cx.strokeRect(ox+cw*0.5,oy+ch*1.5,cw*(GC+1),ch*(GR+1));
     cx.fillStyle='rgba(0,255,136,0.95)';
-    const sc=SCREENS[scan>=0?nxt:cur];
+    const sc=SCREENS[cur];
     cx.fillText('~/mms $ render '+sc.name,ox+cw*0.5,oy);
     // screen dots: which screen is showing (click the window to switch)
-    const active=scan>=0?nxt:cur;
+    const active=cur;
     for(let i=0;i<SCREENS.length;i++){
       cx.beginPath();cx.arc(ox+bw-cw*(SCREENS.length-i)*2,oy+ch*0.45,cw*0.38,0,Math.PI*2);
       cx.fillStyle=i===active?'#00ff88':'rgba(0,255,136,0.25)';cx.fill();
     }
     cx.globalAlpha=1;
   }
-  function next(){ if(scan>=0) return; scan=0;nxt=(cur+1)%SCREENS.length; if(still){cur=nxt;scan=-1;draw();} }
+  function next(){ if(gl>0) return; nxt=(cur+1)%SCREENS.length; if(still){cur=nxt;draw();return;} gl=1;swapped=false; }
   function loop(ts){
     requestAnimationFrame(loop);
     if(!visible||document.hidden) return;
     if(ts-last<40) return; last=ts;t+=0.04;
-    if(scan<0&&ts-lastSwap>6000) next();
-    if(scan>=0){scan+=1.1;if(scan>GR){cur=nxt;scan=-1;lastSwap=ts;}}
+    if(gl<=0&&ts-lastSwap>6000) next();
+    if(gl>0){
+      for(let k=0;k<64;k++) shifts[k]=Math.random()<0.35?((Math.random()*10|0)-5):0;
+      gl-=0.085;
+      if(!swapped&&gl<0.55){cur=nxt;swapped=true;}
+      if(gl<=0){gl=0;lastSwap=ts;}
+    }
     draw();
   }
   const inBox=(x,y)=>wide&&x>=ox&&x<=ox+bw&&y>=oy-4&&y<=oy+bh;
@@ -1874,7 +1925,7 @@ footer{
     const over=prev-(sr.height-12); if(over>0) pos.forEach(q=>q.y-=over);
     let L='';
     pts.forEach(p=>{const q=pos[p.i];labels[p.i].style.transform=`translate(${colX}px,${q.y}px)`;
-      L+=`<line x1="${p.x}" y1="${p.y}" x2="${colX}" y2="${q.y+q.h/2}"/><circle cx="${p.x}" cy="${p.y}" r="3"/>`;});
+      L+=`<line pathLength="1" x1="${p.x}" y1="${p.y}" x2="${colX}" y2="${q.y+q.h/2}"/><circle cx="${p.x}" cy="${p.y}" r="3"/>`;});
     svg.innerHTML=L;
   }
   function step(){
@@ -2326,6 +2377,72 @@ document.querySelectorAll('.foot-links a').forEach(link => {
     }
   });
 });
+
+/* ══ motion effects (second reel) ══ */
+(function(){
+  const rm=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // neon dot grid glow follows the cursor
+  const gg=document.querySelector('.grid-glow');
+  if(gg&&window.matchMedia('(hover:hover)').matches){
+    const sy=()=>gg.style.setProperty('--sy',(window.scrollY%28).toFixed(1));
+    window.addEventListener('scroll',sy,{passive:true});sy();
+    document.addEventListener('mousemove',e=>{gg.style.setProperty('--mx',e.clientX+'px');gg.style.setProperty('--my',e.clientY+'px');gg.classList.add('on');},{passive:true});
+    document.addEventListener('mouseleave',()=>gg.classList.remove('on'));
+  }
+  // stagger index for tag pop-in
+  document.querySelectorAll('.ptags').forEach(g=>[...g.children].forEach((t,i)=>t.style.setProperty('--i',i)));
+  if(rm) return;
+
+  // count-up: numbers run up fast and land on their real value
+  const ease=x=>x===1?1:1-Math.pow(2,-10*x);
+  function countUp(el){
+    const raw=el.textContent.trim();
+    const m=raw.match(/^([^0-9]*)([0-9][0-9,]*\.?[0-9]*)(.*)$/);
+    if(!m) return;
+    const [,pre,num,post]=m;
+    const commas=num.includes(','), dec=(num.split('.')[1]||'').length;
+    const target=parseFloat(num.replace(/,/g,''));
+    if(!isFinite(target)||target===0) return;
+    const fmt=v=>{let s=v.toFixed(dec);if(commas){const [a,b]=s.split('.');s=Number(a).toLocaleString('en-US')+(b?'.'+b:'');}return pre+s+post;};
+    el.style.minWidth=el.offsetWidth+'px';el.style.display='inline-block';
+    const dur=Math.min(1800,900+Math.log10(target+1)*220);let t0=null;
+    el.textContent=fmt(0);
+    function f(ts){if(!t0)t0=ts;const k=Math.min(1,(ts-t0)/dur);el.textContent=fmt(target*ease(k));if(k<1)requestAnimationFrame(f);else el.textContent=raw;}
+    requestAnimationFrame(f);
+  }
+  const nums=[...document.querySelectorAll('.stat-num, .case-metrics b')];
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){io.unobserve(e.target);countUp(e.target);}}),{threshold:0.6});
+  nums.forEach(n=>io.observe(n));
+
+  // kinetic type: section headings decode from random characters
+  const GLYPHS='█▓▒░<>/\\_-=+*#01{}[]';
+  function decode(el){
+    const text=el.textContent;const L=text.length;let t0=null;const dur=Math.min(1100,450+L*18);
+    el.classList.add('decoding');
+    function f(ts){
+      if(!t0)t0=ts;const k=Math.min(1,(ts-t0)/dur);let out='';
+      for(let i=0;i<L;i++){const c=text[i];const at=(i/L)*0.75;
+        out+= (c===' '||k>=at+0.25)?c:(k<at?(Math.random()<0.5?' ':GLYPHS[(Math.random()*GLYPHS.length)|0]):GLYPHS[(Math.random()*GLYPHS.length)|0]);}
+      el.textContent=out;
+      if(k<1)requestAnimationFrame(f);else{el.textContent=text;el.classList.remove('decoding');}
+    }
+    requestAnimationFrame(f);
+  }
+  const heads=[...document.querySelectorAll('.sec-title')];
+  heads.forEach(h=>{h.style.minHeight=h.offsetHeight+'px';});
+  const ho=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){ho.unobserve(e.target);decode(e.target);}}),{threshold:0.8});
+  heads.forEach(h=>ho.observe(h));
+
+  // line draw: each timeline's line grows with scroll
+  const tls=[...document.querySelectorAll('.timeline')];
+  function drawTl(){
+    const vh=window.innerHeight;
+    tls.forEach(t=>{const r=t.getBoundingClientRect();if(!r.height)return;
+      const p=Math.max(0,Math.min(1,(vh*0.75-r.top)/r.height));t.style.setProperty('--tl',p.toFixed(3));});
+  }
+  window.addEventListener('scroll',drawTl,{passive:true});window.addEventListener('resize',drawTl);drawTl();
+  document.getElementById('prior-exp-toggle')&&document.getElementById('prior-exp-toggle').addEventListener('click',()=>setTimeout(drawTl,450));
+})();
 </script>
 </body>
 </html>
